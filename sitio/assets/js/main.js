@@ -29,9 +29,71 @@
   });
 
   /* ---------- entradas al hacer scroll */
-  // Revela todo lo que ya entró en pantalla o quedó arriba (también si se salta con un ancla).
-  var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = window.gsap && window.ScrollTrigger && !reduce;
+
+  /* ---------- índice "En esta página": marca la sección activa (funciona sin GSAP) */
+  var tocLinks = document.querySelectorAll(".aside .toc a");
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var tocIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && byId[en.target.id]) {
+          tocLinks.forEach(function (a) { a.classList.remove("is-active"); });
+          byId[en.target.id].classList.add("is-active");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) tocIo.observe(el); });
+  }
+
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Momento principal: entrada del inicio. Palabras del título en cascada y la foto
+       que se descubre de abajo hacia arriba. Todo parte visible si no hay JS. */
+    var words = document.querySelectorAll(".hero h1 .w");
+    if (words.length) {
+      var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.from(words, { yPercent: 40, opacity: 0, filter: "blur(6px)", duration: 1.1, stagger: 0.06 })
+        .from(".hero__lead, .hero__actions, .hero__proof", { y: 14, opacity: 0, duration: 0.9, stagger: 0.08 }, "-=0.8")
+        .from(".hero__media img", { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "expo.inOut" }, 0.1);
+      // Seguro: si el navegador frena la animación, el contenido igual queda visible.
+      setTimeout(function () { if (tl.progress() < 1) tl.progress(1); }, 2500);
+    }
+    var pheadImg = document.querySelector(".phead__media img");
+    if (pheadImg) {
+      var ph = gsap.from(pheadImg, { clipPath: "inset(0 0 100% 0)", duration: 1.2, ease: "expo.inOut", delay: 0.1 });
+      setTimeout(function () { if (ph.progress() < 1) ph.progress(1); }, 2500);
+    }
+
+    /* Líneas de tiempo: la línea dorada avanza con el scroll. */
+    document.querySelectorAll(".tl").forEach(function (list) {
+      list.style.setProperty("--p", 0);
+      ScrollTrigger.create({
+        trigger: list, start: "top 70%", end: "bottom 60%", scrub: 0.6,
+        onUpdate: function (self) { list.style.setProperty("--p", self.progress.toFixed(3)); },
+      });
+    });
+
+    /* Listas (procedimientos, pasos, sedes): entran en grupo, una vez. */
+    var revealEls = document.querySelectorAll(".reveal");
+    gsap.set(revealEls, { opacity: 0, y: 18 });
+    revealEls.forEach(function (el) { el.classList.add("is-in"); el.style.transition = "none"; });
+    ScrollTrigger.batch(revealEls, {
+      start: "top 92%", once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.07, overwrite: true });
+        setTimeout(function () { gsap.set(batch, { opacity: 1, y: 0, overwrite: true }); }, 1800);
+      },
+    });
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  }
+
+  // Sin GSAP: revela lo que ya entró en pantalla o quedó arriba (también si se salta con un ancla).
+  var pending = hasGsap ? [] : Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduce) {
     pending.forEach(function (el) { el.classList.add("is-in"); });
     pending = [];
   }

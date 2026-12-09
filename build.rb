@@ -8,6 +8,7 @@
 require "json"
 require "fileutils"
 require_relative "contenido"
+require_relative "servicios"
 
 SITE = "https://drpedrozerpa.com"
 OUT = File.join(__dir__, "sitio")
@@ -344,7 +345,9 @@ def layout(path, title, desc, body, opts = {})
         </div>
       </div>
     </div>
-    <script src="#{rel}assets/js/main.js?v=#{VERSION}" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="#{rel}assets/js/main.js?v=#{VERSION}" defer></script>
     </body>
     </html>
   HTML
@@ -353,7 +356,7 @@ end
 RESULTADOS_INICIO = <<~HTML
 <section class="section">
   <div class="wrap">
-    <div class="head reveal">
+    <div class="head">
       <h2>Resultados</h2>
       <p>Casos reales de pacientes del doctor, publicados con su autorización.</p>
     </div>
@@ -369,7 +372,7 @@ HTML
 RESULTADOS_LIFTING = <<~HTML
 <section class="section section--paper">
   <div class="wrap">
-    <div class="head reveal"><h2>Resultados de lifting facial</h2><p>Casos de pacientes del doctor, con su autorización.</p></div>
+    <div class="head"><h2>Resultados de lifting facial</h2><p>Casos de pacientes del doctor, con su autorización.</p></div>
     <div class="results">
       <div class="ph reveal">FOTO-01 · Lifting facial · frente</div>
       <div class="ph reveal">FOTO-02 · Lifting facial · perfil</div>
@@ -390,7 +393,7 @@ PAGES[""] = {
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <h1>Lifting facial que te devuelve tu rostro, no uno nuevo</h1>
+          <h1>#{"Lifting facial que te devuelve tu rostro, no uno nuevo".split(" ").map { |w| %(<span class="w">#{w}</span>) }.join(" ")}</h1>
           <p class="hero__lead">El Dr. Pedro Zerpa es cirujano plástico especialista en lifting facial. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Rostro y cuello descansados, con resultados naturales y acompañamiento en cada paso.</p>
           <div class="hero__actions">
             #{wa_btn("Agendar valoración", "btn btn--gold", MSG[:lifting], "hero")}
@@ -406,7 +409,7 @@ PAGES[""] = {
 
     <section class="section">
       <div class="wrap">
-        <div class="head reveal">
+        <div class="head">
           <h2>¿Dónde quieres operarte?</h2>
           <p>Elige la ciudad y te escribimos con las fechas disponibles de valoración y cirugía.</p>
         </div>
@@ -416,10 +419,10 @@ PAGES[""] = {
 
     <section class="section section--paper">
       <div class="wrap split">
-        <figure class="split__media reveal">
+        <figure class="split__media">
           <img src="#{rel}assets/img/facial_service.avif" alt="Rostro descansado y natural, el objetivo del lifting facial" width="440" height="440" loading="lazy">
         </figure>
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>Su especialidad: el lifting facial</h2>
           <p>Con los años, las mejillas bajan, la línea de la mandíbula se borra y el cuello pierde definición. Las cremas y los rellenos ayudan hasta cierto punto; cuando la flacidez es real, el lifting facial reposiciona los tejidos y retira el exceso de piel.</p>
           <p>El criterio del Dr. Zerpa es sencillo: que te veas descansada o descansado, como tú hace unos años. Nada tenso, nada de "cara de operado".</p>
@@ -431,7 +434,7 @@ PAGES[""] = {
 
     <section class="section">
       <div class="wrap">
-        <div class="head reveal">
+        <div class="head">
           <h2>Otros procedimientos</h2>
           <p>Además del rostro, el Dr. Zerpa realiza cirugía de nariz, mamaria y corporal, sola o combinada en un plan de transformación completa.</p>
         </div>
@@ -441,13 +444,13 @@ PAGES[""] = {
 
     <section class="section section--night">
       <div class="wrap split split--rev">
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>"Mi propósito es que te sientas bien contigo, por dentro y por fuera."</h2>
           <p>El Dr. Pedro Zerpa es cirujano plástico, miembro de la Sociedad Venezolana de Cirugía Plástica, y conocido en redes como "El Cirujano De America". Trabaja con un criterio honesto: si la cirugía no es lo que necesitas, te lo dice.</p>
           #{pend("PENDIENTE: confirmar años de experiencia (la web actual dice 15+ y el Instagram +22), universidad, especialización y registro médico.")}
           <a class="link link--light" href="#{rel}dr-pedro-zerpa/">Conocer al doctor #{ARROW}</a>
         </div>
-        <figure class="split__media reveal">
+        <figure class="split__media">
           <img src="#{rel}assets/img/dr-quote.jpg" alt="Retrato del Dr. Pedro Zerpa" width="1200" height="1800" loading="lazy">
         </figure>
       </div>
@@ -457,7 +460,7 @@ PAGES[""] = {
 
     <section class="section section--paper">
       <div class="wrap">
-        <div class="head reveal">
+        <div class="head">
           <h2>Cómo es el proceso</h2>
           <p>Desde el primer mensaje hasta el control del primer año, sabes en qué paso estás.</p>
         </div>
@@ -467,10 +470,10 @@ PAGES[""] = {
 
     <section class="section">
       <div class="wrap split">
-        <figure class="split__media reveal">
+        <figure class="split__media">
           <img src="#{rel}assets/img/dr-editorial.jpg" alt="Dr. Pedro Zerpa, cirujano plástico" width="1200" height="1800" loading="lazy">
         </figure>
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>¿Vives en otro país?</h2>
           <p>Si vives fuera de Colombia o de República Dominicana, empezamos con una valoración por videollamada, te ayudamos con la estancia y seguimos tu recuperación a distancia cuando vuelves a casa.</p>
           <p>Puedes elegir operarte en Bogotá o en Santo Domingo, según lo que te quede más cerca.</p>
@@ -482,7 +485,7 @@ PAGES[""] = {
 
     <section class="section section--paper">
       <div class="wrap faq-wrap">
-        <div class="head reveal">
+        <div class="head">
           <h2>Preguntas frecuentes</h2>
           <p><a class="link" href="#{rel}preguntas-frecuentes/">Ver todas las preguntas #{ARROW}</a></p>
         </div>
@@ -493,53 +496,89 @@ PAGES[""] = {
   HTML
 }
 
-# ================================================================ LIFTING FACIAL (página pilar)
-PAGE_LD["lifting-facial/"] << procedure_ld("Lifting facial", "Cirugía de lifting facial y de cuello con el Dr. Pedro Zerpa en Bogotá y Santo Domingo.", "lifting-facial/")
-PAGE_LD["lifting-facial/"] << faq_ld(LIFTING_FAQ)
-PAGES["lifting-facial/"] = {
-  title: "Lifting facial en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
-  desc: "Lifting facial con el Dr. Pedro Zerpa, cirujano plástico especialista. Rostro y cuello descansados, con resultado natural. Opera en Bogotá y Santo Domingo.",
-  body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Lifting facial en Bogotá y Santo Domingo", "Rostro y cuello descansados, con un resultado que se ve natural. Es la especialidad del Dr. Pedro Zerpa.", [[nil, "Lifting facial"]], rel + "assets/img/facial_service.avif", "Rostro descansado y natural, el objetivo del lifting facial")}
+# ================================================================ PÁGINAS DE SERVICIO (contenido en servicios.rb)
+def block_html(b)
+  case b
+  when String then "<p>#{h(b)}</p>"
+  when Hash
+    if b[:checks] then checks(b[:checks])
+    elsif b[:defs] then %(<dl class="defs">#{b[:defs].map { |t, d| %(<div><dt>#{h(t)}</dt><dd>#{h(d)}</dd></div>) }.join}</dl>)
+    elsif b[:steps] then %(<ol class="tl">#{b[:steps].map { |t, d| %(<li><h3>#{h(t)}</h3><p>#{h(d)}</p></li>) }.join}</ol>)
+    elsif b[:pend] then pend(b[:pend])
+    else ""
+    end
+  end
+end
+
+def mid_cta(name, msg_bog, msg_sd, slug)
+  <<~HTML
+    <div class="midcta">
+      <p><strong>¿Tienes dudas de si #{name.downcase == "lifting facial" ? "el lifting" : "esta cirugía"} es para ti?</strong> Escríbenos y agenda tu valoración, presencial o por videollamada.</p>
+      <div class="midcta__btns">
+        #{wa_btn("Bogotá", "btn btn--dark btn--sm", msg_bog, "#{slug}-medio-bogota")}
+        #{wa_btn("Santo Domingo", "btn btn--line btn--sm", msg_sd, "#{slug}-medio-santo-domingo")}
+      </div>
+    </div>
+  HTML
+end
+
+def service_body(rel, slug, head_html)
+  sv = SERVICES[slug]
+  name = sv[:name]
+  low = name.downcase
+  msg_bog = "Hola Dr. Zerpa, me interesa #{slug == 'lifting-facial' ? 'el lifting facial' : low} en Bogotá y me gustaría agendar una valoración."
+  msg_sd = "Hola Dr. Zerpa, me interesa #{slug == 'lifting-facial' ? 'el lifting facial' : low} en Santo Domingo y me gustaría agendar una valoración."
+  secs = sv[:sections].each_with_index.map { |(id, title, blocks), i|
+    extra = i == 3 ? mid_cta(name, msg_bog, msg_sd, slug) : ""
+    %(<section class="psec" id="#{id}"><h2>#{h(title)}</h2>#{blocks.map { |b| block_html(b) }.join("\n")}</section>#{extra})
+  }.join("\n")
+  toc = sv[:sections].map { |id, title, _| %(<li><a href="##{id}">#{h(title)}</a></li>) }.join
+  toc += %(<li><a href="#preguntas">Preguntas frecuentes</a></li>)
+  more = slug == "lifting-facial" ?
+    %(<div class="aside__more"><p>Otros procedimientos</p><a class="link" href="#{rel}procedimientos/">Ver todos #{ARROW}</a></div>) :
+    %(<div class="aside__more"><p>La especialidad del doctor</p><a class="link" href="#{rel}lifting-facial/">Lifting facial #{ARROW}</a></div>)
+  <<~HTML
+    #{head_html}
     <section class="section">
       <div class="wrap prose-grid">
-        <div class="prose reveal">
-          <h2>Qué es el lifting facial</h2>
-          <p>El lifting facial, también llamado ritidectomía o estiramiento facial, es la cirugía que corrige la flacidez del rostro y del cuello. No se trata de "estirar la piel": se reposicionan los tejidos que han descendido con el tiempo y se retira solo el exceso de piel. Así el resultado se ve natural y dura más.</p>
-          <p>Corrige sobre todo el descenso de las mejillas, los surcos marcados, la pérdida de definición de la mandíbula (el "descolgamiento" o papada lateral) y la flacidez del cuello.</p>
-          #{pend("PENDIENTE: confirmar con el doctor la técnica que usa (por ejemplo plano profundo / deep plane o SMAS) y si combina con lifting de cuello, blefaroplastia o lipotransferencia facial, para nombrarlo aquí. Son búsquedas con mucho volumen en Google.")}
-          <h2>¿Eres candidata o candidato?</h2>
-          <p>Suelen ser buenos candidatos quienes notan que su rostro se ve cansado aunque descansen, y que ya no logran el efecto que buscan con rellenos o tratamientos no quirúrgicos.</p>
-          #{checks(["Mejillas caídas y surcos nasogenianos marcados", "Mandíbula sin definición o papada lateral", "Flacidez o bandas en el cuello", "Buena salud general y expectativas realistas"])}
-          <p>La valoración define si el lifting es lo que necesitas o si otro procedimiento da mejor resultado.</p>
-          <h2>Cómo es la recuperación</h2>
-          <p>La mayoría de pacientes retoma su vida social entre 2 y 3 semanas después de la cirugía. Los primeros días hay inflamación y algunos morados que van cediendo. Recibes indicaciones por escrito y tienes línea directa de WhatsApp con el equipo.</p>
-          <p>Los controles son a las 24 horas, 7 días, 21 días, 3 meses, 6 meses y 1 año.</p>
-          <h2>Lifting facial en Bogotá o en Santo Domingo</h2>
-          <p>El Dr. Zerpa opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Si viajas para operarte, recomendamos una estancia de 10 a 14 días para hacer los primeros controles antes de volver a casa.</p>
-          <p><a class="link" href="#{rel}cirugia-plastica-bogota/">Lifting facial en Bogotá #{ARROW}</a></p>
-          <p><a class="link" href="#{rel}cirugia-plastica-santo-domingo/">Lifting facial en Santo Domingo #{ARROW}</a></p>
+        <div class="prose">
+          <nav class="toc toc--inline" aria-label="En esta página"><p>En esta página</p><ol>#{toc}</ol></nav>
+          #{secs}
+          <p class="psec__cities">Opérate con el Dr. Pedro Zerpa en <a href="#{rel}cirugia-plastica-bogota/">Bogotá, Colombia</a>, o en <a href="#{rel}cirugia-plastica-santo-domingo/">Santo Domingo, República Dominicana</a>. ¿Vives en otro país? Mira la <a href="#{rel}pacientes-internacionales/">guía para pacientes internacionales</a>.</p>
         </div>
-        <aside class="aside reveal">
+        <aside class="aside">
           <div class="aside__box">
-            <h3>Agenda tu valoración de lifting facial</h3>
-            <p>Cuéntanos qué te gustaría mejorar y en qué ciudad prefieres operarte.</p>
-            #{wa_btn("Bogotá", "btn btn--dark btn--block", "Hola Dr. Zerpa, me interesa el lifting facial en Bogotá y me gustaría agendar una valoración.", "lifting-bogota")}
-            #{wa_btn("Santo Domingo", "btn btn--line btn--block", "Hola Dr. Zerpa, me interesa el lifting facial en Santo Domingo y me gustaría agendar una valoración.", "lifting-santo-domingo")}
+            <h3>Agenda tu valoración</h3>
+            <p>#{h(name)} con el Dr. Zerpa. Cuéntanos en qué ciudad prefieres operarte.</p>
+            #{wa_btn("Bogotá", "btn btn--dark btn--block", msg_bog, "#{slug}-bogota")}
+            #{wa_btn("Santo Domingo", "btn btn--line btn--block", msg_sd, "#{slug}-santo-domingo")}
             <p class="aside__meta">Respuesta en menos de 24 horas.</p>
           </div>
+          <nav class="toc" aria-label="Índice"><p>En esta página</p><ol>#{toc}</ol></nav>
+          #{more}
         </aside>
       </div>
     </section>
-    #{SHOW_PENDING ? RESULTADOS_LIFTING : ""}
-    <section class="section#{SHOW_PENDING ? "" : " section--paper"}">
+    #{slug == "lifting-facial" && SHOW_PENDING ? RESULTADOS_LIFTING : ""}
+    <section class="section section--paper" id="preguntas">
       <div class="wrap faq-wrap">
-        <div class="head reveal"><h2>Preguntas sobre el lifting facial</h2></div>
-        <div class="faq">#{faq_html(LIFTING_FAQ)}</div>
+        <div class="head"><h2>Preguntas sobre #{slug == "lifting-facial" ? "el lifting facial" : low}</h2><p>Si tu duda no está aquí, escríbenos por WhatsApp.</p></div>
+        <div class="faq">#{faq_html(sv[:faq])}</div>
       </div>
     </section>
-    #{cta_band("Recupera tu rostro descansado", "Agenda tu valoración de lifting facial en Bogotá o en Santo Domingo. Te respondemos en menos de 24 horas.")}
   HTML
+end
+
+# ================================================================ LIFTING FACIAL (página pilar)
+PAGE_LD["lifting-facial/"] << procedure_ld("Lifting facial", "Cirugía de lifting facial y de cuello con el Dr. Pedro Zerpa en Bogotá y Santo Domingo.", "lifting-facial/")
+PAGE_LD["lifting-facial/"] << faq_ld(SERVICES["lifting-facial"][:faq])
+PAGES["lifting-facial/"] = {
+  title: "Lifting facial en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
+  desc: "Lifting facial con el Dr. Pedro Zerpa, cirujano plástico especialista. Tipos, candidatos, recuperación semana a semana y resultados. Bogotá y Santo Domingo.",
+  body: lambda { |rel|
+    service_body(rel, "lifting-facial", page_head(rel, "Lifting facial en Bogotá y Santo Domingo", "Rostro y cuello descansados, con un resultado que se ve natural. Es la especialidad del Dr. Pedro Zerpa. Aquí encuentras todo lo que necesitas saber antes de tu valoración.", [[nil, "Lifting facial"]], rel + "assets/img/facial_service.avif", "Rostro descansado y natural, el objetivo del lifting facial")) +
+      cta_band("Recupera tu rostro descansado", "Agenda tu valoración de lifting facial en Bogotá o en Santo Domingo. Te respondemos en menos de 24 horas.")
+  },
 }
 
 # ================================================================ SEDES
@@ -552,7 +591,7 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt)
       #{page_head(rel, "Cirujano plástico en #{city}, especialista en lifting facial", intro, [[nil, city]])}
       <section class="section">
         <div class="wrap split">
-          <div class="split__text reveal">
+          <div class="split__text">
             <h2>Lifting facial en #{city}</h2>
             <p>El lifting facial es la especialidad del Dr. Pedro Zerpa: rostro y cuello descansados, con un resultado que se ve natural. En #{city} puedes hacer tu valoración, tu cirugía y tus controles con él.</p>
             #{extra}
@@ -562,20 +601,20 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt)
               <a class="link" href="#{rel}lifting-facial/">Qué es el lifting facial #{ARROW}</a>
             </div>
           </div>
-          <figure class="split__media reveal">
+          <figure class="split__media">
             <img src="#{rel}assets/img/doctor-zerpa-bogota-2.avif" alt="Dr. Pedro Zerpa, cirujano plástico en #{city}" width="440" height="660" loading="lazy">
           </figure>
         </div>
       </section>
       <section class="section section--paper">
         <div class="wrap">
-          <div class="head reveal"><h2>Procedimientos en #{city}</h2></div>
+          <div class="head"><h2>Procedimientos en #{city}</h2></div>
           #{proc_rows(rel)}
         </div>
       </section>
       <section class="section">
         <div class="wrap">
-          <div class="head reveal"><h2>Cómo es el proceso</h2></div>
+          <div class="head"><h2>Cómo es el proceso</h2></div>
           #{steps_html}
         </div>
       </section>
@@ -616,40 +655,12 @@ PAGES["procedimientos/"] = {
 PROCEDURES.each do |p|
   path = "procedimientos/#{p[:slug]}/"
   PAGE_LD[path] << procedure_ld(p[:name], p[:desc], path)
+  PAGE_LD[path] << faq_ld(SERVICES[p[:slug]][:faq])
   PAGES[path] = {
     title: p[:title], desc: p[:desc],
-    body: lambda { |rel| <<~HTML },
-      #{page_head(rel, p[:h1], p[:lead], [["procedimientos/", "Procedimientos"], [nil, p[:name]]], rel + "assets/img/" + p[:img], p[:name])}
-      <section class="section">
-        <div class="wrap prose-grid">
-          <div class="prose reveal">
-            <h2>En qué consiste</h2>
-            #{p[:intro].map { |t| "<p>#{h(t)}</p>" }.join}
-            #{p[:pendiente] ? pend(p[:pendiente]) : ""}
-            <h2>Para quién es</h2>
-            #{checks(p[:for_whom])}
-            <h2>Recuperación</h2>
-            <p>#{h(p[:recovery])}</p>
-            <h2>Dónde puedes operarte</h2>
-            <p>Con el Dr. Pedro Zerpa en <a href="#{rel}cirugia-plastica-bogota/">Bogotá, Colombia</a>, o en <a href="#{rel}cirugia-plastica-santo-domingo/">Santo Domingo, República Dominicana</a>.</p>
-          </div>
-          <aside class="aside reveal">
-            <div class="aside__box">
-              <h3>Agenda tu valoración</h3>
-              <p>#{h(p[:name])} con el Dr. Zerpa.</p>
-              #{wa_btn("Bogotá", "btn btn--dark btn--block", "Hola Dr. Zerpa, me interesa #{p[:name].downcase} en Bogotá y me gustaría agendar una valoración.", "#{p[:slug]}-bogota")}
-              #{wa_btn("Santo Domingo", "btn btn--line btn--block", "Hola Dr. Zerpa, me interesa #{p[:name].downcase} en Santo Domingo y me gustaría agendar una valoración.", "#{p[:slug]}-santo-domingo")}
-              <p class="aside__meta">Respuesta en menos de 24 horas.</p>
-            </div>
-            <div class="aside__more">
-              <p>La especialidad del doctor</p>
-              <a class="link" href="#{rel}lifting-facial/">Lifting facial #{ARROW}</a>
-            </div>
-          </aside>
-        </div>
-      </section>
-      #{cta_band}
-    HTML
+    body: lambda { |rel|
+      service_body(rel, p[:slug], page_head(rel, p[:h1], p[:lead], [["procedimientos/", "Procedimientos"], [nil, p[:name]]], rel + "assets/img/" + p[:img], p[:name])) + cta_band
+    },
   }
 end
 
@@ -674,19 +685,19 @@ PAGES["pacientes-internacionales/"] = {
     </section>
     <section class="section section--paper">
       <div class="wrap split">
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>¿Bogotá o Santo Domingo?</h2>
           <p>Elige la ciudad que te quede más cómoda por vuelos, fechas o familia. En las dos el doctor hace tu valoración, tu cirugía y tus controles.</p>
           #{checks(["Desde el Caribe, Puerto Rico y la costa este de EE. UU., Santo Domingo suele quedar más cerca", "Desde Centro y Sudamérica, Europa y el resto de EE. UU., Bogotá tiene muchas conexiones", "La primera valoración siempre puede ser por videollamada"])}
         </div>
-        <div class="split__text reveal">
+        <div class="split__text">
           #{sedes_html(rel)}
         </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap faq-wrap">
-        <div class="head reveal"><h2>Preguntas de pacientes internacionales</h2></div>
+        <div class="head"><h2>Preguntas de pacientes internacionales</h2></div>
         <div class="faq">#{faq_html(INTL_FAQ)}</div>
       </div>
     </section>
@@ -702,10 +713,10 @@ PAGES["dr-pedro-zerpa/"] = {
     #{page_head(rel, "Dr. Pedro Zerpa", "Cirujano plástico especialista en lifting facial. Más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
     <section class="section">
       <div class="wrap split">
-        <figure class="split__media reveal">
+        <figure class="split__media">
           <img src="#{rel}assets/img/dr-editorial.jpg" alt="Dr. Pedro Zerpa, cirujano plástico" width="1200" height="1800" loading="lazy">
         </figure>
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>No se trata de cambiarte. Se trata de recuperar tu esencia.</h2>
           <p>El Dr. Pedro Zerpa es cirujano plástico y miembro de la Sociedad Venezolana de Cirugía Plástica. Su especialidad es el lifting facial y el rejuvenecimiento del rostro, y también realiza rinoplastia, cirugía mamaria, contorno corporal y ginecomastia.</p>
           <p>Más de 2.000 pacientes han pasado por su consulta, y cerca de 370 mil personas siguen su trabajo en Instagram, donde lo conocen como "El Cirujano De America". Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.</p>
@@ -783,7 +794,7 @@ PAGES["contacto/"] = {
           <button class="btn btn--dark btn--block" type="submit">#{WA_ICON}<span>Continuar en WhatsApp</span></button>
           <p class="form__note">No guardamos estos datos en la web: solo arman tu mensaje de WhatsApp. No escribas aquí información sobre tu salud; la hablamos en la valoración.</p>
         </form>
-        <div class="split__text reveal">
+        <div class="split__text">
           <h2>Otros canales</h2>
           <ul class="contact-list">
             <li><span>WhatsApp y teléfono</span><a href="#{h(wa_url)}" target="_blank" rel="noopener" data-wa="contacto">#{WA_TXT}</a></li>
