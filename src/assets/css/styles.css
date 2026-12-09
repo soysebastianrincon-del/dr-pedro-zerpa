@@ -404,3 +404,19 @@ a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 
 /* entrada del hero: la foto se descubre de abajo hacia arriba (GSAP) */
 .hero h1 .w { display: inline-block; }
+
+/* Revisión en celular */
+.prose .midcta .btn--dark { color: var(--night); text-decoration: none; }
+.prose .midcta .btn--line { color: var(--ivory); text-decoration: none; }
+@media (max-width: 520px) { .midcta { padding: 24px 20px; } .midcta__btns .btn { flex: 1 1 100%; } }
+
+/* área táctil de los enlaces con flecha (31 px visibles → 47 px tocables) */
+.link { position: relative; }
+.link::after { content: ""; position: absolute; inset: -8px -6px; }
+
+/* aviso de cookies compacto en celular: no tapa el botón principal */
+@media (max-width: 760px) {
+  .cookies__inner { padding: 14px 16px; gap: 12px; }
+  .cookies p { font-size: .84rem; line-height: 1.45; }
+  .cookies__btns .btn { min-height: 42px; min-width: 0; }
+}
