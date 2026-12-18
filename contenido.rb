@@ -103,7 +103,7 @@ PROCEDURES = [
   },
   {
     slug: "ginecomastia", name: "Ginecomastia", menu: "Pecho masculino",
-    title: "Cirugía de ginecomastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
+    title: "Ginecomastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
     desc: "Cirugía de ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo: técnica, recuperación y cuándo volver al gimnasio. Agenda tu valoración.",
     img: "gineco_service.avif",
     h1: "Cirugía de ginecomastia en Bogotá y Santo Domingo",

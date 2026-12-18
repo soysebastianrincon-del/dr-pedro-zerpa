@@ -417,7 +417,7 @@ HOME_FAQ = LIFTING_FAQ.first(3) + [FAQ_GENERAL[7], FAQ_GENERAL[2], FAQ_GENERAL[3
 PAGE_LD[""] << faq_ld(HOME_FAQ)
 PAGES[""] = {
   title: "Dr. Pedro Zerpa, cirujano plástico facial | Bogotá y Santo Domingo",
-  desc: "Cirujano plástico especialista en lifting facial, párpados y rejuvenecimiento del rostro. Más de 20 años de experiencia en Bogotá y Santo Domingo. Agenda tu valoración.",
+  desc: "Cirujano plástico especialista en lifting facial, párpados y rejuvenecimiento del rostro, con más de 20 años de experiencia en Bogotá y Santo Domingo.",
   body: lambda { |rel| <<~HTML },
     <section class="hero">
       <div class="wrap hero__inner">
@@ -623,7 +623,7 @@ PAGE_LD["lifting-facial/"] << procedure_ld("Lifting facial", "Cirugía de liftin
 PAGE_LD["lifting-facial/"] << faq_ld(SERVICES["lifting-facial"][:faq])
 PAGES["lifting-facial/"] = {
   title: "Lifting facial en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
-  desc: "Lifting facial y de cuello con el Dr. Pedro Zerpa en Bogotá y Santo Domingo: tipos, técnica, recuperación semana a semana y resultados naturales. Agenda tu valoración.",
+  desc: "Lifting facial y de cuello en Bogotá y Santo Domingo con el Dr. Pedro Zerpa: tipos, técnica, recuperación semana a semana y resultados naturales.",
   body: lambda { |rel|
     service_body(rel, "lifting-facial", page_head(rel, "Lifting facial en Bogotá y Santo Domingo", "Rostro y cuello descansados, con un resultado que se ve natural. Es la especialidad del Dr. Pedro Zerpa. Aquí encuentras todo lo que necesitas saber antes de tu valoración.", [[nil, "Lifting facial"]], rel + "assets/img/facial_service.avif", "Rostro descansado y natural, el objetivo del lifting facial")) +
       cta_band("Recupera tu rostro descansado", "Agenda tu valoración de lifting facial en Bogotá o en Santo Domingo. Te respondemos en menos de 24 horas.")
@@ -654,7 +654,7 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt, why_ti
   PAGE_LD[path] << procedure_ld("Lifting facial en #{city}", "Lifting facial con el Dr. Pedro Zerpa en #{city}, #{country}.", path)
   {
     title: "Cirujano plástico en #{city} | Lifting facial · Dr. Pedro Zerpa",
-    desc: "Cirujano plástico en #{city} especialista en lifting facial y párpados. Más de 20 años de experiencia. Valoración presencial o por videollamada con el Dr. Pedro Zerpa.",
+    desc: "Cirujano plástico en #{city}, especialista en lifting facial y párpados, con más de 20 años de experiencia. Valoración presencial o por videollamada.",
     body: lambda { |rel| <<~HTML },
       #{page_head(rel, "Cirujano plástico en #{city}, especialista en lifting facial", intro, [[nil, city]])}
       <section class="section">
@@ -801,7 +801,7 @@ PAGES["pacientes-internacionales/"] = {
 # ================================================================ EL DOCTOR
 PAGES["dr-pedro-zerpa/"] = {
   title: "Dr. Pedro Zerpa: trayectoria y medios | Cirujano plástico facial",
-  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico facial con más de 20 años de experiencia, más de 2.000 pacientes y presencia en Univision y Telemundo.",
+  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico facial con más de 20 años de experiencia, visto en Univision y Telemundo.",
   body: lambda { |rel| <<~HTML },
     #{page_head(rel, "Dr. Pedro Zerpa, cirujano plástico facial", "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro. Más de 20 años de experiencia y más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
     <section class="section">
@@ -841,7 +841,7 @@ PAGES["dr-pedro-zerpa/"] = {
 ALL_FAQ = LIFTING_FAQ + FAQ_GENERAL.reject { |q, _| q.start_with?("¿En qué ciudades") }
 PAGE_LD["preguntas-frecuentes/"] << faq_ld(ALL_FAQ)
 PAGES["preguntas-frecuentes/"] = {
-  title: "Preguntas frecuentes sobre lifting facial y cirugía plástica | Dr. Zerpa",
+  title: "Preguntas sobre lifting facial y cirugía plástica | Dr. Zerpa",
   desc: "Cuánto dura la recuperación de un lifting, cuánto cuesta, si se ve natural y cómo operarte viniendo de otro país. Respuestas del equipo del Dr. Pedro Zerpa.",
   body: lambda { |rel| <<~HTML },
     #{page_head(rel, "Preguntas frecuentes sobre lifting facial y cirugía plástica", "Lo que más nos preguntan antes de una valoración. Si tu duda no está aquí, escríbenos por WhatsApp.", [[nil, "Preguntas frecuentes"]])}
@@ -859,8 +859,8 @@ PAGES["preguntas-frecuentes/"] = {
 
 # ================================================================ CONTACTO
 PAGES["contacto/"] = {
-  title: "Agenda tu valoración con el Dr. Pedro Zerpa | Bogotá y Santo Domingo",
-  desc: "Agenda tu valoración de lifting facial o cirugía plástica con el Dr. Pedro Zerpa en Bogotá o Santo Domingo. WhatsApp #{WA_TXT}. Respuesta en menos de 24 horas.",
+  title: "Agenda tu valoración | Dr. Pedro Zerpa, Bogotá y Santo Domingo",
+  desc: "Agenda tu valoración de lifting facial o cirugía plástica con el Dr. Pedro Zerpa en Bogotá o Santo Domingo. Respuesta por WhatsApp en menos de 24 horas.",
   body: lambda { |rel| <<~HTML },
     #{page_head(rel, "Agenda tu valoración con el Dr. Zerpa", "Llena estos datos y se abre WhatsApp con tu mensaje listo. Te respondemos en menos de 24 horas.", [[nil, "Contacto"]])}
     <section class="section">
