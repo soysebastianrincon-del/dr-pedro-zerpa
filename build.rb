@@ -23,6 +23,11 @@ NOINDEX = true
 SHOW_PENDING = ENV["PUBLICO"] != "1"   # PUBLICO=1 ruby build.rb → versión para pacientes, sin marcas
 # ID de Google Analytics 4 (pendiente: lo crea Sergio con el Gmail del doctor). Vacío = no se carga nada.
 GA_ID = ENV["GA_ID"] || ""
+# Formación con el Dr. Andrew Jacono (sale de su Doctoralia). Mientras el doctor no la confirme, solo aparece en el borrador.
+FORMACION_NY_OK = false
+def formacion_ny
+  (FORMACION_NY_OK || SHOW_PENDING) ? " Se especializó en cirugía facial y lifting facial en Nueva York, con el Dr. Andrew Jacono, y hoy" : " Hoy"
+end
 
 # Fotos en src/assets/img/ (descargadas de su web anterior el 2026-12-08; originales en _fuentes-web/).
 PHOTO = SITE + "/assets/img/"   # URL absoluta (datos estructurados y Open Graph)
@@ -31,13 +36,13 @@ LOGO = SITE + "/assets/img/logo-ivory-gold.avif"
 WA = "573138800741"
 WA_TXT = "+57 313 880 0741"
 EMAIL = "hola@drzerpa.com"
-SEDE_BOG = "Country Medical Center, Bogotá"
+SEDE_BOG = "Country Medical Center (Carrera 19A #82-85), Bogotá"
 TIKTOK = "https://www.tiktok.com/@drzerpa"
 IG = "https://www.instagram.com/doctorzerpa/"
 X_URL = "https://x.com/zerpadoctor"
 LEGAL_NAME = "Pedro Zerpa"           # PENDIENTE: nombre legal completo
 LEGAL_ID = "C.C. / NIT PENDIENTE"    # PENDIENTE: cédula o NIT
-LEGAL_ADDR = "Country Medical Center, Bogotá, Colombia" # PENDIENTE: dirección exacta y consultorio
+LEGAL_ADDR = "Carrera 19A #82-85, Country Medical Center, Bogotá, Colombia" # Dirección de su perfil de Doctoralia. PENDIENTE: número de consultorio
 
 def enc(s)
   s.each_char.map { |ch| ch =~ /[A-Za-z0-9\-_.~]/ ? ch : ch.bytes.map { |b| "%%%02X" % b }.join }.join
@@ -49,6 +54,7 @@ MSG = {
   sd: "Hola Dr. Zerpa, me gustaría agendar una valoración para operarme en Santo Domingo, República Dominicana.",
   lifting: "Hola Dr. Zerpa, me interesa el lifting facial y me gustaría agendar una valoración.",
   intl: "Hola Dr. Zerpa, soy paciente internacional y me gustaría una valoración por videollamada.",
+  rostro: "Hola Dr. Zerpa, me interesa un rejuvenecimiento facial completo (lifting, párpados, cuello) y me gustaría agendar una valoración.",
 }
 
 def wa_url(msg = MSG[:general])
@@ -88,9 +94,9 @@ end
 
 STEPS = [
   ["Primer contacto", "Nos escribes por WhatsApp y te respondemos en menos de 24 horas."],
-  ["Valoración médica", "Presencial en Bogotá o Santo Domingo, o por videollamada si vives fuera."],
+  ["Valoración con el doctor", "Con el Dr. Zerpa en persona, en Bogotá o Santo Domingo, o por videollamada si vives fuera."],
   ["Plan a tu medida", "Procedimiento, fechas, ciudad y costos, todo por escrito."],
-  ["Cirugía segura", "Cirugía segura y responsable, con el equipo del doctor."],
+  ["Cirugía segura", "En clínica, con anestesiólogo y con los exámenes previos que el doctor indique."],
   ["Recuperación", "Controles a las 24 h, 7 días, 21 días, 3 meses, 6 meses y 1 año."],
   ["Resultados naturales", "Te ves como tú, descansada o descansado. Sin parecer operado."],
 ]
@@ -199,17 +205,17 @@ def physician_ld
   {
     "@context" => "https://schema.org", "@type" => ["Physician", "MedicalBusiness"], "@id" => "#{SITE}/#medico",
     "name" => "Dr. Pedro Zerpa", "alternateName" => "El Cirujano De America",
-    "description" => "Cirujano plástico especialista en lifting facial. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.",
+    "description" => "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro, con más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.",
     "url" => SITE + "/", "image" => PHOTO + "dr-editorial.jpg", "logo" => LOGO,
     "medicalSpecialty" => "PlasticSurgery", "telephone" => "+#{WA}", "email" => EMAIL,
     "memberOf" => { "@type" => "Organization", "name" => "Sociedad Venezolana de Cirugía Plástica" },
-    "address" => { "@type" => "PostalAddress", "streetAddress" => "Country Medical Center", "addressLocality" => "Bogotá", "addressRegion" => "Bogotá D.C.", "addressCountry" => "CO" },
+    "address" => { "@type" => "PostalAddress", "streetAddress" => "Carrera 19A #82-85, Country Medical Center", "addressLocality" => "Bogotá", "addressRegion" => "Bogotá D.C.", "addressCountry" => "CO" },
     "areaServed" => [
       { "@type" => "City", "name" => "Bogotá", "containedInPlace" => { "@type" => "Country", "name" => "Colombia" } },
       { "@type" => "City", "name" => "Santo Domingo", "containedInPlace" => { "@type" => "Country", "name" => "República Dominicana" } },
     ],
     "availableService" => [{ "@type" => "MedicalProcedure", "name" => "Lifting facial" }] + PROCEDURES.map { |p| { "@type" => "MedicalProcedure", "name" => p[:name] } },
-    "knowsLanguage" => "es",
+    "knowsLanguage" => ["es", "en"],
     "sameAs" => [IG, TIKTOK, X_URL],
   }
 end
@@ -297,7 +303,7 @@ def layout(path, title, desc, body, opts = {})
       <div class="wrap foot__grid">
         <div>
           <p class="foot__brand">Dr. Pedro Zerpa</p>
-          <p>Cirujano plástico especialista en lifting facial. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.</p>
+          <p>Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro. Más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.</p>
         </div>
         <div>
           <p class="foot__title">Procedimientos</p>
@@ -385,21 +391,22 @@ HTML
 PAGES = {}
 
 # ================================================================ INICIO
-PAGE_LD[""] << faq_ld(LIFTING_FAQ.first(3) + FAQ_GENERAL.values_at(2, 3))
+HOME_FAQ = LIFTING_FAQ.first(3) + [FAQ_GENERAL[7], FAQ_GENERAL[2], FAQ_GENERAL[3]]
+PAGE_LD[""] << faq_ld(HOME_FAQ)
 PAGES[""] = {
   title: "Dr. Pedro Zerpa | Lifting facial en Bogotá y Santo Domingo",
-  desc: "Cirujano plástico especialista en lifting facial. Opera en Bogotá, Colombia, y Santo Domingo, República Dominicana. Rinoplastia, cirugía mamaria y contorno corporal.",
+  desc: "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro, con más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.",
   body: lambda { |rel| <<~HTML },
     <section class="hero">
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <h1>#{"Lifting facial que te devuelve tu rostro, no uno nuevo".split(" ").map { |w| %(<span class="w">#{w}</span>) }.join(" ")}</h1>
-          <p class="hero__lead">El Dr. Pedro Zerpa es cirujano plástico especialista en lifting facial. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Rostro y cuello descansados, con resultados naturales y acompañamiento en cada paso.</p>
+          <p class="hero__lead">El Dr. Pedro Zerpa es cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro, con más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.</p>
           <div class="hero__actions">
             #{wa_btn("Agendar valoración", "btn btn--gold", MSG[:lifting], "hero")}
             <a class="btn btn--ghost-light" href="#{rel}lifting-facial/">Conocer el lifting facial #{ARROW}</a>
           </div>
-          <p class="hero__proof">Más de 2.000 pacientes y una comunidad de 370 mil personas en Instagram que siguen su trabajo.</p>
+          <p class="hero__proof">Más de 2.000 pacientes. Lo has visto explicando cirugía facial en Univision y Telemundo.</p>
         </div>
         <figure class="hero__media">
           <img src="#{rel}assets/img/doctor-zerpa-bogota-2.avif" alt="Dr. Pedro Zerpa, cirujano plástico especialista en lifting facial" width="440" height="660" fetchpriority="high">
@@ -407,13 +414,15 @@ PAGES[""] = {
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="head">
-          <h2>¿Dónde quieres operarte?</h2>
-          <p>Elige la ciudad y te escribimos con las fechas disponibles de valoración y cirugía.</p>
-        </div>
-        #{sedes_html(rel)}
+    <section class="press" aria-labelledby="press-t">
+      <div class="wrap press__inner">
+        <p class="press__intro" id="press-t">Lo has visto en</p>
+        <ul class="press__list">
+          <li><strong>Despierta América</strong><span>Univision</span></li>
+          <li><strong>Al Rojo Vivo</strong><span>Telemundo</span></li>
+          <li><strong>Noticias Telemundo</strong><span>Miami</span></li>
+          <li><strong>Diario de un Cirujano</strong><span>su podcast en YouTube</span></li>
+        </ul>
       </div>
     </section>
 
@@ -423,31 +432,29 @@ PAGES[""] = {
           <img src="#{rel}assets/img/facial_service.avif" alt="Rostro descansado y natural, el objetivo del lifting facial" width="440" height="440" loading="lazy">
         </figure>
         <div class="split__text">
-          <h2>Su especialidad: el lifting facial</h2>
-          <p>Con los años, las mejillas bajan, la línea de la mandíbula se borra y el cuello pierde definición. Las cremas y los rellenos ayudan hasta cierto punto; cuando la flacidez es real, el lifting facial reposiciona los tejidos y retira el exceso de piel.</p>
-          <p>El criterio del Dr. Zerpa es sencillo: que te veas descansada o descansado, como tú hace unos años. Nada tenso, nada de "cara de operado".</p>
-          #{checks(["Valoración presencial o por videollamada", "Vida social en 2 a 3 semanas", "Controles durante un año, con WhatsApp directo"])}
-          <a class="link" href="#{rel}lifting-facial/">Todo sobre el lifting facial #{ARROW}</a>
+          <h2>Su especialidad: el rostro</h2>
+          <p>Con los años, las mejillas bajan, la línea de la mandíbula se borra, el cuello pierde definición y la mirada se ve cansada. Las cremas y los rellenos ayudan hasta cierto punto; cuando la flacidez es real, el lifting facial reposiciona los tejidos y retira la piel que sobra.</p>
+          <p>Si hace falta, el doctor lo combina con cirugía de párpados o con tu propia grasa para devolver volumen, en un plan de rostro completo. El criterio es sencillo: que te veas descansada o descansado, como tú hace unos años. Nada tenso, nada de "cara de operado".</p>
+          #{checks(["Lifting facial y de cuello", "Blefaroplastia (párpados)", "Lipotransferencia facial: volumen con tu propia grasa"])}
+          <div class="btn-row">
+            #{wa_btn("Quiero un plan de rostro completo", "btn btn--dark", MSG[:rostro], "inicio-rostro")}
+            <a class="link" href="#{rel}lifting-facial/">Todo sobre el lifting facial #{ARROW}</a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="head">
-          <h2>Otros procedimientos</h2>
-          <p>Además del rostro, el Dr. Zerpa realiza cirugía de nariz, mamaria y corporal, sola o combinada en un plan de transformación completa.</p>
-        </div>
-        #{proc_rows(rel)}
       </div>
     </section>
 
     <section class="section section--night">
       <div class="wrap split split--rev">
         <div class="split__text">
-          <h2>"Mi propósito es que te sientas bien contigo, por dentro y por fuera."</h2>
-          <p>El Dr. Pedro Zerpa es cirujano plástico, miembro de la Sociedad Venezolana de Cirugía Plástica, y conocido en redes como "El Cirujano De America". Trabaja con un criterio honesto: si la cirugía no es lo que necesitas, te lo dice.</p>
-          #{pend("PENDIENTE: confirmar años de experiencia (la web actual dice 15+ y el Instagram +22), universidad, especialización y registro médico.")}
+          <h2>Más criterio, menos relleno</h2>
+          <p>El Dr. Zerpa es de los cirujanos que dicen en voz alta lo que muchos callan. En sus redes, en televisión y en su podcast insiste en lo mismo:</p>
+          <dl class="defs defs--light">
+            <div><dt>No todo se arregla con más ácido hialurónico</dt><dd>El abuso del relleno deforma el rostro en vez de rejuvenecerlo. Cuando la flacidez es real, la solución es reposicionar, no inflar.</dd></div>
+            <div><dt>Tu cara no es una moda</dt><dd>Quitar grasa del rostro porque está en tendencia, como en la bichectomía hecha sin criterio, puede envejecerte años más adelante.</dd></div>
+            <div><dt>La técnica se elige por tu anatomía</dt><dd>No por lo que esté de moda en redes. Primero evalúa tu rostro y escucha lo que quieres lograr; después decide cómo operar.</dd></div>
+          </dl>
+          <p>Y si la cirugía no es lo que necesitas, te lo dice.</p>
           <a class="link link--light" href="#{rel}dr-pedro-zerpa/">Conocer al doctor #{ARROW}</a>
         </div>
         <figure class="split__media">
@@ -458,7 +465,27 @@ PAGES[""] = {
 
     #{SHOW_PENDING ? RESULTADOS_INICIO : ""}
 
+    <section class="section">
+      <div class="wrap">
+        <div class="head">
+          <h2>¿Dónde quieres operarte?</h2>
+          <p>El doctor opera en Bogotá y en Santo Domingo. Elige la ciudad y te escribimos con las fechas disponibles de valoración y cirugía.</p>
+        </div>
+        #{sedes_html(rel)}
+      </div>
+    </section>
+
     <section class="section section--paper">
+      <div class="wrap">
+        <div class="head">
+          <h2>Procedimientos</h2>
+          <p>El rostro es su especialidad. También realiza cirugía de nariz, mamaria y corporal, sola o combinada en un plan de transformación completa (make over).</p>
+        </div>
+        #{proc_rows(rel)}
+      </div>
+    </section>
+
+    <section class="section">
       <div class="wrap">
         <div class="head">
           <h2>Cómo es el proceso</h2>
@@ -468,28 +495,28 @@ PAGES[""] = {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--paper">
       <div class="wrap split">
         <figure class="split__media">
           <img src="#{rel}assets/img/dr-editorial.jpg" alt="Dr. Pedro Zerpa, cirujano plástico" width="1200" height="1800" loading="lazy">
         </figure>
         <div class="split__text">
-          <h2>¿Vives en otro país?</h2>
-          <p>Si vives fuera de Colombia o de República Dominicana, empezamos con una valoración por videollamada, te ayudamos con la estancia y seguimos tu recuperación a distancia cuando vuelves a casa.</p>
-          <p>Puedes elegir operarte en Bogotá o en Santo Domingo, según lo que te quede más cerca.</p>
+          <h2>¿Vives en Estados Unidos, Puerto Rico o en otro país?</h2>
+          <p>Muchos de sus pacientes viajan para operarse. Empiezas con una valoración por videollamada, recibes tu plan por escrito y eliges dónde operarte: Bogotá o Santo Domingo, según lo que te quede más cerca.</p>
+          <p>Después de la cirugía te quedas el tiempo necesario para los primeros controles, y el seguimiento sigue a distancia cuando vuelves a casa.</p>
           #{wa_btn("Valoración por videollamada", "btn btn--dark", MSG[:intl], "inicio-internacional")}
           <a class="link" href="#{rel}pacientes-internacionales/">Guía para pacientes internacionales #{ARROW}</a>
         </div>
       </div>
     </section>
 
-    <section class="section section--paper">
+    <section class="section">
       <div class="wrap faq-wrap">
         <div class="head">
           <h2>Preguntas frecuentes</h2>
           <p><a class="link" href="#{rel}preguntas-frecuentes/">Ver todas las preguntas #{ARROW}</a></p>
         </div>
-        <div class="faq">#{faq_html(LIFTING_FAQ.first(3) + FAQ_GENERAL.values_at(2, 3))}</div>
+        <div class="faq">#{faq_html(HOME_FAQ)}</div>
       </div>
     </section>
     #{cta_band}
@@ -582,11 +609,30 @@ PAGES["lifting-facial/"] = {
 }
 
 # ================================================================ SEDES
-def sede_page(city, country, path, msg, place, intro, extra, pending_txt)
+SEGURIDAD = [
+  "Quién te opera: un cirujano plástico, con su especialidad y experiencia en el procedimiento que buscas",
+  "Dónde te operan: una clínica habilitada, con quirófano y hospitalización si hace falta",
+  "Quién pone la anestesia: un anestesiólogo, no el mismo cirujano",
+  "Qué exámenes previos te piden y qué tan completa fue tu valoración",
+  "Cuántos días debes quedarte y cómo sigue el control cuando vuelves a casa",
+]
+
+def seguridad_html
+  <<~HTML
+    <div class="split__text">
+      <h2>Antes de viajar a operarte, pregunta esto</h2>
+      <p>Operarse fuera de casa puede ser una gran decisión si se hace bien. Estas son las preguntas que deberías hacerle a cualquier cirujano, también al Dr. Zerpa:</p>
+      #{checks(SEGURIDAD)}
+      <p>Con el doctor recibes estas respuestas por escrito en tu plan, antes de comprar el vuelo.</p>
+    </div>
+  HTML
+end
+
+def sede_page(city, country, path, msg, place, intro, extra, pending_txt, why_title, why_items, img)
   PAGE_LD[path] << procedure_ld("Lifting facial en #{city}", "Lifting facial con el Dr. Pedro Zerpa en #{city}, #{country}.", path)
   {
     title: "Cirujano plástico en #{city} | Lifting facial · Dr. Pedro Zerpa",
-    desc: "Dr. Pedro Zerpa, cirujano plástico especialista en lifting facial en #{city}, #{country}. También rinoplastia, cirugía mamaria y contorno corporal.",
+    desc: "Dr. Pedro Zerpa, cirujano plástico especialista en lifting facial en #{city}, #{country}. Más de 20 años de experiencia. También blefaroplastia, rinoplastia y contorno corporal.",
     body: lambda { |rel| <<~HTML },
       #{page_head(rel, "Cirujano plástico en #{city}, especialista en lifting facial", intro, [[nil, city]])}
       <section class="section">
@@ -602,17 +648,26 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt)
             </div>
           </div>
           <figure class="split__media">
-            <img src="#{rel}assets/img/doctor-zerpa-bogota-2.avif" alt="Dr. Pedro Zerpa, cirujano plástico en #{city}" width="440" height="660" loading="lazy">
+            <img src="#{rel}assets/img/#{img}" alt="Dr. Pedro Zerpa, cirujano plástico en #{city}" width="1200" height="1800" loading="lazy">
           </figure>
         </div>
       </section>
       <section class="section section--paper">
+        <div class="wrap split split--top">
+          <div class="split__text">
+            <h2>#{why_title}</h2>
+            #{checks(why_items)}
+          </div>
+          #{seguridad_html}
+        </div>
+      </section>
+      <section class="section">
         <div class="wrap">
           <div class="head"><h2>Procedimientos en #{city}</h2></div>
           #{proc_rows(rel)}
         </div>
       </section>
-      <section class="section">
+      <section class="section section--paper">
         <div class="wrap">
           <div class="head"><h2>Cómo es el proceso</h2></div>
           #{steps_html}
@@ -625,27 +680,33 @@ end
 
 PAGES["cirugia-plastica-bogota/"] = sede_page(
   "Bogotá", "Colombia", "cirugia-plastica-bogota/", MSG[:bogota], "sede-bogota",
-  "El Dr. Pedro Zerpa atiende en #{SEDE_BOG}. Valoración presencial o por videollamada, cirugía y controles en la misma ciudad.",
-  %(<p>Su consultorio está en el #{SEDE_BOG}. Bogotá es además un destino frecuente de pacientes que viajan desde otros países para operarse: te ayudamos a organizar la estancia.</p>),
-  "PENDIENTE: dirección exacta del consultorio, horario de atención y clínica donde opera en Bogotá (para la ficha de Google Maps y el mapa)."
+  "El Dr. Pedro Zerpa atiende en el Country Medical Center, en el norte de Bogotá. Valoración, cirugía y controles en la misma ciudad.",
+  %(<p>Su consultorio está en el #{SEDE_BOG}. Bogotá recibe cada año pacientes que viajan desde Estados Unidos, Europa y el resto de Latinoamérica para operarse: si vienes de fuera, empiezas con una videollamada y llegas con tu plan listo.</p>),
+  "PENDIENTE: número de consultorio, horario de atención y clínica donde opera en Bogotá (para la ficha de Google Maps y el mapa).",
+  "Por qué operarte en Bogotá",
+  ["Consulta en el Country Medical Center, en el norte de la ciudad", "Vuelos directos desde Miami, Nueva York, Madrid, Ciudad de México y las principales capitales de la región", "Valoración, cirugía y controles con el mismo cirujano", "Primera valoración por videollamada si vives fuera de Colombia"],
+  "doctor-zerpa-bogota-2.avif"
 )
 PAGES["cirugia-plastica-santo-domingo/"] = sede_page(
   "Santo Domingo", "República Dominicana", "cirugia-plastica-santo-domingo/", MSG[:sd], "sede-santo-domingo",
   "El Dr. Pedro Zerpa opera también en Santo Domingo, República Dominicana. Pregunta por las próximas fechas de valoración y cirugía.",
-  %(<p>Si vives en República Dominicana, en Puerto Rico o en la costa este de Estados Unidos, Santo Domingo puede ser la opción más cercana para operarte con el doctor. La primera valoración puede ser por videollamada.</p>),
-  "PENDIENTE: nombre y dirección de la clínica en Santo Domingo, cada cuánto viaja el doctor (fechas o temporadas) y si hay un número de WhatsApp o teléfono dominicano."
+  %(<p>Si vives en República Dominicana, en Puerto Rico, en el Caribe o en la costa este de Estados Unidos, Santo Domingo puede ser la opción más cercana para operarte con el doctor, y cerca de tu familia durante la recuperación. La primera valoración puede ser por videollamada.</p>),
+  "PENDIENTE: nombre y dirección de la clínica en Santo Domingo, cada cuánto viaja el doctor (fechas o temporadas), si tiene exequátur vigente en República Dominicana y si hay un número de WhatsApp o teléfono dominicano.",
+  "Por qué operarte en Santo Domingo",
+  ["Vuelos cortos desde Nueva York, Nueva Jersey, Boston, Miami y Puerto Rico", "Te recuperas cerca de tu familia si eres dominicano y vives fuera", "El mismo cirujano y el mismo criterio que en Bogotá", "Primera valoración por videollamada antes de viajar"],
+  "dr-editorial.jpg"
 )
 
 # ================================================================ PROCEDIMIENTOS
 PAGES["procedimientos/"] = {
   title: "Procedimientos de cirugía plástica | Dr. Pedro Zerpa",
-  desc: "Lifting facial, rinoplastia, cirugía mamaria, contorno corporal y ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo.",
+  desc: "Lifting facial, blefaroplastia, rinoplastia, cirugía mamaria, contorno corporal y ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Procedimientos de cirugía plástica", "El lifting facial es la especialidad del doctor. Estos son todos los procedimientos que puedes hacer con él en Bogotá y en Santo Domingo.", [[nil, "Procedimientos"]])}
+    #{page_head(rel, "Procedimientos de cirugía plástica", "El rostro es la especialidad del doctor: lifting facial, párpados y lipotransferencia facial. Estos son todos los procedimientos que puedes hacer con él en Bogotá y en Santo Domingo.", [[nil, "Procedimientos"]])}
     <section class="section">
       <div class="wrap">
         #{proc_rows(rel)}
-        #{pend("PENDIENTE: el Instagram menciona \"Make Over\" (transformación combinada). Confirmar si se crea una página propia y qué otros procedimientos hace (blefaroplastia, lifting de cuello, bichectomía, etc.).")}
+        #{pend("PENDIENTE: el Instagram menciona \"Make Over\" (transformación combinada). Confirmar si se crea una página propia.")}
       </div>
     </section>
     #{cta_band}
@@ -665,22 +726,32 @@ PROCEDURES.each do |p|
 end
 
 # ================================================================ INTERNACIONALES
-INTL_FAQ = FAQ_GENERAL.values_at(2, 3, 5, 7)
+INTL_FAQ = FAQ_GENERAL.values_at(2, 8, 5, 7, 3, 9)
 PAGE_LD["pacientes-internacionales/"] << faq_ld(INTL_FAQ)
 PAGES["pacientes-internacionales/"] = {
   title: "Cirugía plástica para pacientes internacionales | Dr. Pedro Zerpa",
   desc: "Opérate con el Dr. Pedro Zerpa en Bogotá o Santo Domingo viniendo desde otro país. Valoración por videollamada, apoyo con la estancia y seguimiento a distancia.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Pacientes internacionales", "Opérate en Bogotá o en Santo Domingo con un plan claro desde tu país: valoración por videollamada, estancia organizada y seguimiento cuando vuelves a casa.", [[nil, "Pacientes internacionales"]])}
+    #{page_head(rel, "Pacientes internacionales", "Opérate con el Dr. Zerpa en Bogotá o en Santo Domingo con un plan claro desde tu país: valoración por videollamada, todo por escrito antes de viajar y seguimiento cuando vuelves a casa.", [[nil, "Pacientes internacionales"]])}
     <section class="section">
       <div class="wrap">
         <ol class="steps steps--intl">
-          <li class="reveal"><h3>Valoración por videollamada</h3><p>Antes de viajar, el doctor revisa tu caso, tus fotos y tu historia clínica y te explica qué se puede lograr.</p></li>
+          <li class="reveal"><h3>Valoración por videollamada</h3><p>Antes de viajar, el doctor revisa tu caso, tus fotos y tu historia clínica y te explica qué se puede lograr. En español o en inglés.</p></li>
           <li class="reveal"><h3>Plan y fechas por escrito</h3><p>Procedimiento, ciudad (Bogotá o Santo Domingo), fecha de cirugía, exámenes previos y costos.</p></li>
           <li class="reveal"><h3>Estancia de 10 a 14 días</h3><p>Te orientamos con hospedaje y transporte para que tu recuperación inicial sea tranquila.</p></li>
           <li class="reveal"><h3>Seguimiento a distancia</h3><p>Controles por videollamada y línea directa de WhatsApp durante el primer año.</p></li>
         </ol>
-        #{pend("PENDIENTE: confirmar con el doctor qué incluye exactamente el apoyo con hospedaje y transporte (convenios, nombres) para no prometer de más.")}
+        #{pend("PENDIENTE: confirmar con el doctor qué incluye exactamente el apoyo con hospedaje y transporte (convenios, nombres) para no prometer de más, y que la valoración por videollamada y en inglés está disponible (su perfil de Doctoralia dice que habla inglés pero que no ofrece consulta en línea por esa plataforma).")}
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap split split--top">
+        <div class="split__text">
+          <h2>Discreción de principio a fin</h2>
+          <p>Muchos pacientes prefieren que su cirugía no sea tema de conversación. Tu caso, tus fotos y tu historia clínica se manejan con confidencialidad, y el contacto es directo con el equipo del doctor.</p>
+          <p>Operarte en otra ciudad también te da algo que en casa es difícil: recuperarte con calma, lejos de la rutina, y volver cuando ya estás lista o listo para retomar tu vida social.</p>
+        </div>
+        #{seguridad_html}
       </div>
     </section>
     <section class="section section--paper">
@@ -688,7 +759,7 @@ PAGES["pacientes-internacionales/"] = {
         <div class="split__text">
           <h2>¿Bogotá o Santo Domingo?</h2>
           <p>Elige la ciudad que te quede más cómoda por vuelos, fechas o familia. En las dos el doctor hace tu valoración, tu cirugía y tus controles.</p>
-          #{checks(["Desde el Caribe, Puerto Rico y la costa este de EE. UU., Santo Domingo suele quedar más cerca", "Desde Centro y Sudamérica, Europa y el resto de EE. UU., Bogotá tiene muchas conexiones", "La primera valoración siempre puede ser por videollamada"])}
+          #{checks(["Desde República Dominicana, Puerto Rico, el Caribe y la costa este de EE. UU. (Nueva York, Nueva Jersey, Boston), Santo Domingo suele quedar más cerca", "Desde Florida, Texas, Centro y Sudamérica y Europa, Bogotá tiene muchas conexiones directas", "La primera valoración siempre puede ser por videollamada"])}
         </div>
         <div class="split__text">
           #{sedes_html(rel)}
@@ -708,9 +779,9 @@ PAGES["pacientes-internacionales/"] = {
 # ================================================================ EL DOCTOR
 PAGES["dr-pedro-zerpa/"] = {
   title: "Dr. Pedro Zerpa | Cirujano plástico especialista en lifting facial",
-  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico especialista en lifting facial con más de 2.000 pacientes. Bogotá y Santo Domingo.",
+  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico especialista en lifting facial, más de 20 años de experiencia y más de 2.000 pacientes. Bogotá y Santo Domingo.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Dr. Pedro Zerpa", "Cirujano plástico especialista en lifting facial. Más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
+    #{page_head(rel, "Dr. Pedro Zerpa", "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro. Más de 20 años de experiencia y más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
     <section class="section">
       <div class="wrap split">
         <figure class="split__media">
@@ -718,11 +789,25 @@ PAGES["dr-pedro-zerpa/"] = {
         </figure>
         <div class="split__text">
           <h2>No se trata de cambiarte. Se trata de recuperar tu esencia.</h2>
-          <p>El Dr. Pedro Zerpa es cirujano plástico y miembro de la Sociedad Venezolana de Cirugía Plástica. Su especialidad es el lifting facial y el rejuvenecimiento del rostro, y también realiza rinoplastia, cirugía mamaria, contorno corporal y ginecomastia.</p>
-          <p>Más de 2.000 pacientes han pasado por su consulta, y cerca de 370 mil personas siguen su trabajo en Instagram, donde lo conocen como "El Cirujano De America". Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.</p>
-          <p>Trabaja con un criterio honesto: cirugía segura y responsable, resultados naturales y confidencialidad total. Si la cirugía no es lo que necesitas, te lo dice.</p>
-          #{pend("PENDIENTE: universidad de medicina, especialización en cirugía plástica, fellowships, registro médico en Colombia (ReTHUS) y exequátur o registro en República Dominicana, años de experiencia (15+ o 22+) y apariciones en prensa (destacada \"Prensa\").")}
+          <p>El Dr. Pedro Zerpa es cirujano plástico, miembro de la Sociedad Venezolana de Cirugía Plástica, con más de 20 años de experiencia.#{formacion_ny} dedica su práctica sobre todo al rejuvenecimiento del rostro: lifting facial y de cuello, párpados y lipotransferencia facial. También realiza rinoplastia, cirugía mamaria, contorno corporal y ginecomastia.</p>
+          #{pend("PENDIENTE: confirmar con el doctor cómo nombrar su formación con el Dr. Andrew Jacono (fellowship, curso, estancia) y en qué año. El dato sale de su perfil de Doctoralia; mientras FORMACION_NY_OK sea false, la versión pública no lo muestra.")}
+          <p>Más de 2.000 pacientes han pasado por su consulta, y cerca de 370 mil personas siguen su trabajo en Instagram, donde lo conocen como "El Cirujano De America". Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Atiende en español y en inglés.</p>
           #{wa_btn("Agendar valoración", "btn btn--dark", MSG[:general], "doctor")}
+        </div>
+      </div>
+    </section>
+    <section class="section section--paper">
+      <div class="wrap split split--top">
+        <div class="split__text">
+          <h2>Cómo trabaja</h2>
+          <p>Cirugía segura y responsable, resultados naturales y confidencialidad total. La técnica la elige después de evaluar tu anatomía y escuchar lo que quieres lograr, no porque esté de moda.</p>
+          <p>Es crítico con el abuso de los rellenos y con los procedimientos de tendencia hechos sin criterio, como la bichectomía, que pueden envejecer el rostro con los años. Y si la cirugía no es lo que necesitas, te lo dice.</p>
+        </div>
+        <div class="split__text">
+          <h2>En los medios</h2>
+          <p>Ha explicado cirugía facial y reconstructiva en televisión hispana de Estados Unidos: en Despierta América (Univision), en Al Rojo Vivo (Telemundo) y en Noticias Telemundo Miami, donde habló de su trabajo con pacientes que sufren quemaduras.</p>
+          <p>Con el Dr. Carlos Vivas conduce el podcast Diario de un Cirujano, en YouTube, donde hablan sin filtros de rellenos, cicatrización y los mitos de la cirugía estética.</p>
+          #{pend("PENDIENTE: universidad de medicina, especialización en cirugía plástica, registro médico en Colombia (ReTHUS) y en República Dominicana, y enlaces a las entrevistas y al canal de YouTube del podcast.")}
         </div>
       </div>
     </section>
@@ -779,9 +864,19 @@ PAGES["contacto/"] = {
             </div>
           </fieldset>
           <div class="field">
+            <label for="f-plazo">¿Cuándo te gustaría operarte?</label>
+            <select id="f-plazo" name="plazo">
+              <option>En los próximos 3 meses</option>
+              <option>En 3 a 6 meses</option>
+              <option>En más de 6 meses</option>
+              <option>Solo estoy averiguando</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="f-proc">Procedimiento de interés</label>
             <select id="f-proc" name="procedimiento">
               <option>Lifting facial</option>
+              <option>Rostro completo (lifting, párpados, cuello)</option>
               #{PROCEDURES.map { |p| "<option>#{p[:name]}</option>" }.join}
               <option>Aún no lo sé, quiero orientación</option>
             </select>
@@ -800,6 +895,7 @@ PAGES["contacto/"] = {
             <li><span>WhatsApp y teléfono</span><a href="#{h(wa_url)}" target="_blank" rel="noopener" data-wa="contacto">#{WA_TXT}</a></li>
             <li><span>Correo</span><a href="mailto:#{EMAIL}">#{EMAIL}</a></li>
             <li><span>Bogotá, Colombia</span>#{PIN} #{SEDE_BOG}</li>
+            <li><span>Idiomas</span>Español e inglés</li>
             <li><span>Santo Domingo, República Dominicana</span>#{PIN} Pregunta por la clínica y las próximas fechas</li>
             <li><span>Instagram</span><a href="#{IG}" target="_blank" rel="noopener">@doctorzerpa</a></li>
           </ul>
@@ -822,7 +918,7 @@ PAGES["politica-de-datos/"] = {
         <h2>1. Responsable</h2>
         <p>#{h(LEGAL_NAME)}#{legal_id(", identificado con ")}, con domicilio en #{h(LEGAL_ADDR)}. Correo: #{EMAIL}. Teléfono: #{WA_TXT}.</p>
         <h2>2. Qué datos recogemos</h2>
-        <p>A través de este sitio web recogemos los datos que tú nos das en el formulario de valoración: nombre, país o ciudad, sede preferida y procedimiento de interés. Ese formulario no guarda los datos en la web: arma un mensaje que tú mismo envías por WhatsApp. Lo que nos escribas por WhatsApp o correo se trata según esta política. Si aceptas las cookies de analítica, también recogemos datos de navegación seudónimos (páginas visitadas, tipo de dispositivo, ciudad aproximada) mediante Google Analytics.</p>
+        <p>A través de este sitio web recogemos los datos que tú nos das en el formulario de valoración: nombre, país o ciudad, sede preferida, cuándo te gustaría operarte y procedimiento de interés. Ese formulario no guarda los datos en la web: arma un mensaje que tú mismo envías por WhatsApp. Lo que nos escribas por WhatsApp o correo se trata según esta política. Si aceptas las cookies de analítica, también recogemos datos de navegación seudónimos (páginas visitadas, tipo de dispositivo, ciudad aproximada) mediante Google Analytics.</p>
         <p>Si en la conversación decides contarnos información sobre tu salud, ese es un dato sensible: darlo es opcional y solo lo usamos para preparar tu valoración, con tu autorización expresa.</p>
         <h2>3. Para qué los usamos</h2>
         <ul>

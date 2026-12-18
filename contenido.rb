@@ -15,6 +15,10 @@ LIFTING_FAQ = [
    "Sí. El Dr. Zerpa opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Al escribir por WhatsApp dinos en qué ciudad prefieres operarte y te damos las fechas disponibles."],
   ["¿Cuánto cuesta un lifting facial?",
    "El valor depende de tu caso y de si se combina con otros procedimientos. Se entrega por escrito después de la valoración; por eso no damos rangos por WhatsApp."],
+  ["Bajé mucho de peso y mi cara se ve flácida. ¿Me sirve un lifting?",
+   "Puede servirte. Cuando se baja mucho de peso, por dieta, cirugía bariátrica o medicamentos como Ozempic, el rostro pierde grasa de soporte y la piel queda floja. Muchas veces el plan combina lifting y devolver volumen con tu propia grasa (lipotransferencia). Se define en la valoración, con tu peso ya estable."],
+  ["¿Qué técnica de lifting usa el doctor?",
+   "La que pida tu rostro. Para el Dr. Zerpa la técnica se elige después de evaluar tu anatomía y escuchar lo que quieres lograr, no porque esté de moda. En la valoración te explica cuál propone y por qué."],
 ]
 
 FAQ_GENERAL = [
@@ -32,12 +36,27 @@ FAQ_GENERAL = [
    "Para la mayoría de procedimientos recomendamos una estancia de 10 a 14 días, para hacer los controles iniciales antes de volver a casa."],
   ["¿Los resultados se ven naturales?",
    "Ese es el criterio de todo el trabajo: armonía y proporción con tus rasgos y tu cuerpo, sin exagerar. Los resultados varían en cada paciente."],
+  ["¿La valoración es con el doctor o con un asesor?",
+   "Con el doctor. El primer mensaje lo responde su equipo para coordinar fechas, pero la valoración y el plan quirúrgico los hace el Dr. Zerpa directamente."],
+  ["Si viajo para operarme, ¿cómo sé que lo hago con seguridad?",
+   "Pregunta siempre quién te opera y cuál es su especialidad, en qué clínica (debe estar habilitada) y quién pone la anestesia. Con el Dr. Zerpa recibes esa información por escrito en tu plan, haces los exámenes previos que él indique y te quedas en la ciudad el tiempo necesario para los primeros controles."],
   ["¿Qué incluye el acompañamiento después de la cirugía?",
    "Controles a las 24 horas, 7 días, 21 días, 3 meses, 6 meses y 1 año, y una línea directa de WhatsApp para resolver dudas durante la recuperación."],
 ]
 
 # Procedimientos secundarios (página por procedimiento)
 PROCEDURES = [
+  {
+    slug: "blefaroplastia", name: "Blefaroplastia", menu: "Cirugía de párpados",
+    title: "Blefaroplastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
+    desc: "Blefaroplastia (cirugía de párpados) con el Dr. Pedro Zerpa en Bogotá y Santo Domingo. Mirada descansada sin perder tu expresión. Sola o junto al lifting facial.",
+    img: "facial_service.avif",
+    h1: "Blefaroplastia: cirugía de párpados",
+    lead: "Para la mirada que se ve cansada aunque hayas dormido bien. Más descansada, sin perder tu expresión.",
+    intro: [],
+    recovery: "",
+    for_whom: [],
+  },
   {
     slug: "rinoplastia", name: "Rinoplastia", menu: "Funcional y estética",
     title: "Rinoplastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
@@ -53,7 +72,7 @@ PROCEDURES = [
     for_whom: ["Quieres corregir la forma o el tamaño de la nariz", "Tienes dificultad para respirar por la nariz", "Buscas un cambio que se vea natural, no una nariz 'de catálogo'"],
   },
   {
-    slug: "contorno-corporal", name: "Contorno corporal", menu: "Lipoescultura y abdomen",
+    slug: "contorno-corporal", name: "Contorno corporal", menu: "Make Over: lipoescultura y abdomen",
     title: "Contorno corporal en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
     desc: "Cirugía de contorno corporal con el Dr. Pedro Zerpa en Bogotá y Santo Domingo. Figura en armonía y proporción, con acompañamiento en toda la recuperación.",
     img: "contorno_service.avif",

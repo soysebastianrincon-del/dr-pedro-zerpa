@@ -42,18 +42,22 @@ SERVICES["lifting-facial"] = {
         ["Lifting de tercio medio", "Reposiciona las mejillas y suaviza el surco nasogeniano cuando el descenso está concentrado en esa zona."],
       ] },
       "En la valoración el doctor revisa tu rostro, te explica qué tipo de lifting conviene y por qué, y qué resultado es realista esperar.",
-      { pend: "PENDIENTE: confirmar con el doctor la técnica que usa (plano profundo / deep plane, SMAS u otra) y cuáles de estas variantes realiza, para nombrarlas tal cual." },
+      { pend: "PENDIENTE: confirmar con el doctor la técnica que usa (plano profundo / deep plane, SMAS, ponytail lift u otra) y cuáles de estas variantes realiza, para nombrarlas tal cual." },
+    ]],
+    ["tecnica", "La técnica se elige por tu anatomía, no por moda", [
+      "En redes se habla del lifting de plano profundo (deep plane) como si fuera lo último, y de técnicas nuevas cada pocos meses. El Dr. Zerpa lo explica así: el plano profundo tiene décadas de historia, y ninguna técnica es la mejor para todos los rostros.",
+      "Por eso no te ofrece \"la técnica de moda\". Primero evalúa tu anatomía: grosor y calidad de la piel, cuánto han descendido mejillas y cuello, tu estructura ósea. Después escucha lo que quieres lograr. Con eso elige el abordaje y te explica por qué.",
     ]],
     ["candidatos", "¿Eres candidata o candidato?", [
       "Suelen ser buenos candidatos quienes notan que su rostro se ve cansado aunque descansen, tienen flacidez real en mejillas, mandíbula o cuello, y buscan un cambio que se note sin que se vea \"operado\".",
-      { checks: ["Flacidez visible en mejillas, mandíbula o cuello", "Buena salud general, o enfermedades crónicas bien controladas", "No fumar, o estar dispuesto a dejarlo antes y después de la cirugía", "Expectativas realistas: verse descansado y natural, no cambiar de rostro"] },
-      "No hay una edad exacta para un lifting: depende de la calidad de tu piel y del grado de flacidez, no del número en tu documento. Si la cirugía todavía no es lo que necesitas, en la valoración te lo dicen con honestidad.",
+      { checks: ["Flacidez visible en mejillas, mandíbula o cuello", "Bajaste mucho de peso (por dieta, cirugía bariátrica o medicamentos como Ozempic) y tu rostro perdió volumen y firmeza", "Buena salud general, o enfermedades crónicas bien controladas", "No fumar, o estar dispuesto a dejarlo antes y después de la cirugía", "Expectativas realistas: verse descansado y natural, no cambiar de rostro"] },
+      "No hay una edad exacta para un lifting: depende de la calidad de tu piel y del grado de flacidez, no del número en tu documento. Y no es solo para mujeres: cada vez más hombres lo buscan para verse descansados sin que se note la cirugía. Si la cirugía todavía no es lo que necesitas, en la valoración te lo dicen con honestidad.",
     ]],
-    ["combinar", "Procedimientos que se pueden combinar", [
-      "Para un rejuvenecimiento completo, el lifting a veces se acompaña de otros procedimientos en la misma cirugía o en un plan por etapas:",
-      { checks: ["Cirugía de párpados (blefaroplastia), para la mirada cansada o las bolsas", "Injerto de grasa en el rostro (lipotransferencia), para devolver volumen perdido", "Rinoplastia, cuando también quieres armonizar la nariz", "Tratamientos de piel después de la cirugía, para mejorar textura y manchas"] },
+    ["combinar", "Rejuvenecimiento facial completo", [
+      "Un rostro no envejece por partes. Cuando además de la flacidez hay mirada cansada o pérdida de volumen, el doctor puede proponerte un plan de rostro completo, en la misma cirugía o por etapas:",
+      { checks: ["Lifting facial y de cuello, para mejillas, mandíbula y cuello", "Cirugía de párpados (blefaroplastia), para la mirada cansada o las bolsas", "Injerto de tu propia grasa en el rostro (lipotransferencia), para devolver volumen perdido", "Rinoplastia, cuando también quieres armonizar la nariz"] },
       "Combinar procedimientos puede reducir el número de cirugías y de recuperaciones, pero no siempre es lo indicado. El doctor te dice qué tiene sentido hacer junto y qué conviene separar.",
-      { pend: "PENDIENTE: confirmar cuáles de estos procedimientos realiza el doctor (blefaroplastia, lipotransferencia facial, tratamientos de piel)." },
+      { pend: "PENDIENTE: confirmar si el doctor ofrece tratamientos de piel después de la cirugía (láser, peeling) para nombrarlos." },
     ]],
     ["valoracion", "Cómo es la valoración", [
       "La valoración es una consulta a fondo, presencial en Bogotá o en Santo Domingo, o por videollamada si vives en otro país. En ella:",
@@ -107,6 +111,57 @@ SERVICES["lifting-facial"] = {
     ["¿Mini lifting o lifting completo?", "El mini lifting sirve para flacidez leve, sobre todo en la mandíbula. Si la flacidez compromete mejillas y cuello, el lifting completo da un resultado más armónico y duradero. Se decide en la valoración."],
     ["¿Puedo hacerme el lifting en Santo Domingo o en Bogotá?", "Sí. El Dr. Zerpa opera en las dos ciudades. Al escribir por WhatsApp dinos en cuál prefieres operarte y te damos las fechas disponibles."],
     ["¿Cuánto cuesta un lifting facial?", "Depende de tu caso y de si se combina con otros procedimientos. El valor se entrega por escrito después de la valoración; por eso no damos rangos por WhatsApp."],
+  ],
+}
+
+# ============================================================== BLEFAROPLASTIA
+# Fuente: publicación del doctor en Instagram (30 nov 2026) y su perfil de Doctoralia.
+SERVICES["blefaroplastia"] = {
+  name: "Blefaroplastia",
+  sections: [
+    ["que-es", "Qué es la blefaroplastia", [
+      "La blefaroplastia es la cirugía de los párpados. Retira el exceso de piel del párpado superior y, cuando hace falta, corrige las bolsas del párpado inferior. Son dos de las razones más comunes por las que una mirada se ve cansada, triste o mayor de lo que eres.",
+      "El criterio del Dr. Zerpa es el mismo que en el lifting: que tu mirada se vea más descansada y conserve su expresión natural. Nada de ojos \"redondos\" ni de mirada de sorpresa.",
+    ]],
+    ["que-corrige", "Qué corrige", [
+      { checks: ["Piel sobrante en el párpado superior, que pesa o incluso tapa parte de la visión", "Bolsas debajo de los ojos", "Aspecto de cansancio que no mejora con descanso ni maquillaje"] },
+      "La blefaroplastia no sube las cejas ni borra las patas de gallo o las ojeras por color de la piel. Si tu caso lo necesita, el doctor te dice qué otro procedimiento complementa mejor.",
+    ]],
+    ["tipos", "Tipos de blefaroplastia", [
+      { defs: [
+        ["Blefaroplastia superior", "Retira la piel sobrante del párpado de arriba. La cicatriz queda escondida en el pliegue natural del párpado."],
+        ["Blefaroplastia inferior", "Corrige las bolsas del párpado de abajo. Según el caso, se hace por dentro del párpado o con una incisión justo debajo de las pestañas."],
+        ["Superior e inferior", "Se trabajan los cuatro párpados en la misma cirugía."],
+      ] },
+      { pend: "PENDIENTE: confirmar con el doctor qué abordajes usa en la blefaroplastia inferior y si la hace con anestesia local o general." },
+    ]],
+    ["combinar", "Sola o junto al lifting facial", [
+      "La blefaroplastia se puede hacer sola. Cuando además hay flacidez en mejillas y cuello, muchas veces se hace en la misma cirugía que el lifting facial para que el rejuvenecimiento sea completo y en armonía: una mirada fresca en un rostro todavía caído, o al revés, se nota.",
+    ]],
+    ["candidatos", "¿Eres candidata o candidato?", [
+      { checks: ["Te dicen que te ves cansada o cansado aunque hayas dormido bien", "Tienes piel sobrante o bolsas en los párpados", "Buena salud general y sin enfermedades de los ojos sin controlar", "Expectativas realistas: una mirada descansada, no otra mirada"] },
+      "Si tienes ojo seco, usas lentes de contacto o tuviste cirugía de ojos, coméntalo en la valoración.",
+    ]],
+    ["recuperacion", "Recuperación", [
+      { steps: [
+        ["Primeros días", "Inflamación y algunos morados alrededor de los ojos. Compresas frías y reposo con la cabeza elevada. Control a las 24 horas."],
+        ["Primera semana", "Retiro de puntos según el caso. La mayoría vuelve a actividades tranquilas."],
+        ["Semanas 2 y 3", "Los morados desaparecen y puedes retomar tu vida social. Gafas de sol para proteger la cicatriz."],
+        ["Meses 3 a 6", "La cicatriz madura y queda muy discreta en el pliegue del párpado."],
+      ] },
+      CONTROLES,
+    ]],
+    ["riesgos", "Riesgos posibles", [
+      RIESGOS_INTRO,
+      "En la blefaroplastia, los más conocidos son: ojo seco o irritación temporal, dificultad temporal para cerrar los ojos por completo, asimetrías, cicatrices más visibles de lo esperado y, con poca frecuencia, cambios en la forma del párpado inferior.",
+    ]],
+  ],
+  faq: [
+    ["¿Se nota la cicatriz de la blefaroplastia?", "En el párpado superior queda escondida en el pliegue natural. En el inferior, según la técnica, va por dentro del párpado o justo debajo de las pestañas, donde se disimula."],
+    ["¿Cuánto dura la recuperación?", "Los morados e inflamación suelen bajar en 2 a 3 semanas. El resultado final se aprecia cuando la cicatriz madura, entre los 3 y 6 meses."],
+    ["¿Puedo hacerla junto con el lifting facial?", "Sí, y es frecuente. Se define en la valoración según tu rostro y tu salud."],
+    ["¿Me la puedo hacer en Santo Domingo o en Bogotá?", "Sí. El Dr. Zerpa opera en las dos ciudades. Escríbenos por WhatsApp y te damos las fechas disponibles."],
+    ["¿Cuánto cuesta una blefaroplastia?", "Depende de si se operan los párpados superiores, los inferiores o los cuatro, y de si se combina con otro procedimiento. El valor se entrega por escrito después de la valoración."],
   ],
 }
 

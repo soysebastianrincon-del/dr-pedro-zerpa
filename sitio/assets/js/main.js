@@ -196,9 +196,10 @@
       var sede = (form.querySelector("input[name=sede]:checked") || {}).value || "";
       var msg = "Hola Dr. Zerpa, soy " + form.nombre.value.trim() + " y escribo desde " + form.pais.value.trim() +
         ". Me interesa: " + form.procedimiento.value + ". Prefiero operarme en: " + sede +
+        ". Me gustaría operarme: " + (form.plazo ? form.plazo.value.toLowerCase() : "") +
         ". Me gustaría agendar una valoración.";
       lastSend = Date.now();
-      track("generate_lead", { metodo: "formulario_whatsapp", sede: sede, procedimiento: form.procedimiento.value });
+      track("generate_lead", { metodo: "formulario_whatsapp", sede: sede, procedimiento: form.procedimiento.value, plazo: form.plazo ? form.plazo.value : "" });
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
     ["nombre", "pais"].forEach(function (n) {
