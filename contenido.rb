@@ -49,9 +49,9 @@ PROCEDURES = [
   {
     slug: "blefaroplastia", name: "Blefaroplastia", menu: "Cirugía de párpados",
     title: "Blefaroplastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
-    desc: "Blefaroplastia (cirugía de párpados) con el Dr. Pedro Zerpa en Bogotá y Santo Domingo. Mirada descansada sin perder tu expresión. Sola o junto al lifting facial.",
+    desc: "Blefaroplastia (cirugía de párpados) en Bogotá y Santo Domingo con el Dr. Pedro Zerpa. Mirada descansada y natural, sola o junto al lifting facial.",
     img: "facial_service.avif",
-    h1: "Blefaroplastia: cirugía de párpados",
+    h1: "Blefaroplastia en Bogotá y Santo Domingo",
     lead: "Para la mirada que se ve cansada aunque hayas dormido bien. Más descansada, sin perder tu expresión.",
     intro: [],
     recovery: "",
@@ -62,7 +62,7 @@ PROCEDURES = [
     title: "Rinoplastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
     desc: "Rinoplastia funcional y estética con el Dr. Pedro Zerpa, cirujano plástico en Bogotá y Santo Domingo. Armonía con tu rostro y mejor respiración.",
     img: "rinoplastia_service.avif",
-    h1: "Rinoplastia funcional y estética",
+    h1: "Rinoplastia en Bogotá y Santo Domingo",
     lead: "Armonía que respeta tu esencia: una nariz en equilibrio con tu rostro y, cuando hace falta, una mejor respiración.",
     intro: [
       "La rinoplastia cambia la forma de la nariz para que quede en proporción con el resto del rostro. Cuando además hay problemas para respirar, se corrigen en la misma cirugía (rinoplastia funcional).",
@@ -76,7 +76,7 @@ PROCEDURES = [
     title: "Contorno corporal en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
     desc: "Cirugía de contorno corporal con el Dr. Pedro Zerpa en Bogotá y Santo Domingo. Figura en armonía y proporción, con acompañamiento en toda la recuperación.",
     img: "contorno_service.avif",
-    h1: "Contorno corporal",
+    h1: "Contorno corporal en Bogotá y Santo Domingo",
     lead: "Moldea tu figura con armonía y proporción, con un plan hecho para tu cuerpo.",
     intro: [
       "La cirugía de contorno corporal busca una silueta más armónica. Según el caso puede incluir lipoescultura, abdominoplastia u otros procedimientos que el doctor define contigo en la valoración.",
@@ -91,7 +91,7 @@ PROCEDURES = [
     title: "Cirugía mamaria en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
     desc: "Cirugía mamaria con el Dr. Pedro Zerpa, cirujano plástico en Bogotá y Santo Domingo. Resultados coherentes con tu cuerpo y acompañamiento cercano.",
     img: "mamaria_service.avif",
-    h1: "Cirugía mamaria",
+    h1: "Cirugía mamaria en Bogotá y Santo Domingo",
     lead: "Realza tu figura a tu medida, con resultados coherentes con tu cuerpo.",
     intro: [
       "La cirugía mamaria se adapta a lo que necesitas: dar volumen, levantar o reducir. La elección del tamaño y la técnica se hace contigo, pensando en tu proporción y en tu día a día.",
@@ -104,9 +104,9 @@ PROCEDURES = [
   {
     slug: "ginecomastia", name: "Ginecomastia", menu: "Pecho masculino",
     title: "Cirugía de ginecomastia en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
-    desc: "Cirugía de ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo. Define tu pecho y recupera tu confianza.",
+    desc: "Cirugía de ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo: técnica, recuperación y cuándo volver al gimnasio. Agenda tu valoración.",
     img: "gineco_service.avif",
-    h1: "Cirugía de ginecomastia",
+    h1: "Cirugía de ginecomastia en Bogotá y Santo Domingo",
     lead: "Define tu pecho y recupera tu confianza.",
     intro: [
       "La ginecomastia es el aumento del tejido mamario en el hombre. La cirugía retira ese exceso de tejido y grasa para lograr un pecho más plano y definido.",

@@ -54,7 +54,11 @@
     /* Momento principal: entrada del inicio. Palabras del título en cascada y la foto
        que se descubre de abajo hacia arriba. Todo parte visible si no hay JS. */
     var words = document.querySelectorAll(".hero h1 .w");
-    if (words.length) {
+    // En celular el título sale de una vez: es lo primero que el paciente lee y lo que Google mide como carga.
+    var small = window.matchMedia("(max-width: 760px)").matches;
+    if (words.length && small) {
+      gsap.from(".hero__media img", { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "expo.inOut", delay: 0.1 });
+    } else if (words.length) {
       var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.from(words, { yPercent: 40, opacity: 0, filter: "blur(6px)", duration: 1.1, stagger: 0.06 })
         .from(".hero__lead, .hero__actions, .hero__proof", { y: 14, opacity: 0, duration: 0.9, stagger: 0.08 }, "-=0.8")

@@ -1,3 +1,7 @@
+/* Tipografías guardadas en la propia web (más rápido y sin enviar datos a Google) */
+@font-face { font-family: "Bodoni Moda"; src: url("../fonts/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("../fonts/nunito-sans.woff2") format("woff2"); font-weight: 200 1000; font-stretch: 75% 125%; font-style: normal; font-display: swap; }
+
 /* Dr. Pedro Zerpa — ver contrato-diseno.md */
 :root {
   --night: #010C1C;
@@ -90,11 +94,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   background: var(--ivory); color: var(--night); border-radius: 2px; box-shadow: 0 18px 40px rgba(1, 12, 28, .25);
   opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s var(--ease), visibility .18s;
 }
-.nav__group:hover .nav__sub, .nav__group:focus-within .nav__sub, .nav__sub.is-open { opacity: 1; visibility: visible; transform: none; }
+.nav__group:focus-within .nav__sub, .nav__sub.is-open { opacity: 1; visibility: visible; transform: none; }
 .nav__sub a { display: block; padding: 10px 12px; text-decoration: none; border-radius: 2px; }
 .nav__sub a strong { display: block; font: 500 1.05rem var(--serif); }
 .nav__sub a span { font-size: .85rem; color: var(--muted); }
-.nav__sub a:hover, .nav__sub a[aria-current="page"] { background: var(--paper); }
+.nav__sub a[aria-current="page"] { background: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .nav__group:hover .nav__sub { opacity: 1; visibility: visible; transform: none; } .nav__sub a:hover { background: var(--paper); } }
 .burger { display: none; width: 44px; height: 44px; background: none; border: 0; padding: 12px 10px; cursor: pointer; }
 .burger span { display: block; height: 1.5px; background: var(--ivory); margin: 6px 0; transition: transform .25s var(--ease); }
 .burger[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
@@ -238,7 +243,7 @@ body.menu-open { overflow: hidden; }
 .phead__media img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .88rem; color: rgba(244, 238, 236, .6); margin-bottom: 28px; }
 .crumbs a { color: rgba(244, 238, 236, .8); text-decoration: none; }
-.crumbs a:hover { color: var(--gold); }
+@media (hover: hover) { .crumbs a:hover { color: var(--gold); } }
 .phead--404 { padding: 120px 0; }
 @media (max-width: 760px) { .phead { padding: 48px 0 56px; } .phead--media .phead__inner { grid-template-columns: 1fr; gap: 32px; } .phead__media img { max-width: 280px; aspect-ratio: 4 / 3; } }
 
@@ -294,13 +299,13 @@ body.menu-open { overflow: hidden; }
 .foot__title { color: var(--gold); margin-bottom: 12px; font-weight: 600; }
 .foot__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .foot a { color: rgba(244, 238, 236, .85); text-decoration: none; }
-.foot a:hover { color: var(--gold); }
+@media (hover: hover) { .foot a:hover { color: var(--gold); } }
 .foot__legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line-dark); font-size: .85rem; }
 .foot__legal p { margin: 0 0 8px; }
 .foot__legal a, .foot__legal .linkbtn { text-decoration: underline; }
 .foot__note { color: rgba(244, 238, 236, .55); }
 @media (max-width: 860px) { .foot__grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .foot__grid { grid-template-columns: 1fr; } .foot { padding-bottom: 140px; } }
+@media (max-width: 560px) { .foot__grid { grid-template-columns: 1fr; } }
 
 /* WhatsApp flotante y barra móvil */
 .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; background: #1FAF54; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(1, 12, 28, .28); transition: transform .2s var(--ease); }
@@ -309,7 +314,7 @@ body.menu-open { overflow: hidden; }
 .wa-bar { display: none; }
 @media (max-width: 760px) {
   .wa-float { display: none; }
-  .wa-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--night); border-top: 1px solid var(--line-dark); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+  .wa-bar { display: grid; grid-template-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--night); border-top: 1px solid var(--line-dark); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
   .wa-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: #13843F; color: #fff; font-weight: 700; text-decoration: none; border-radius: 2px; font-size: .95rem; }
   .wa-bar a + a { background: transparent; border: 1px solid #1FAF54; color: #fff; }
 }
@@ -390,7 +395,7 @@ a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .toc p { font-weight: 700; font-size: .85rem; color: var(--night); margin: 0 0 10px; }
 .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .toc a { display: block; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); text-decoration: none; font-size: .92rem; line-height: 1.35; transition-property: color, border-color; transition-duration: .2s; }
-.toc a:hover { color: var(--night); }
+@media (hover: hover) { .toc a:hover { color: var(--night); } }
 .toc a.is-active { color: var(--night); border-left-color: var(--gold-deep); font-weight: 600; }
 .aside .toc { padding: 24px 28px 8px; }
 .toc--inline { display: none; }
@@ -440,3 +445,35 @@ a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 /* dos columnas de texto alineadas arriba */
 .split--top { align-items: start; }
 .split--top .split__text .checks { margin-bottom: 20px; }
+
+/* ---------- celular: se siente como app y nada tapa el contenido */
+html { overscroll-behavior-y: none; }
+.rows a, .wa-bar a, .faq__item summary, .nav a, .nav__toggle, .burger, .choice label, .linkbtn { touch-action: manipulation; }
+.rows a:active { background: var(--paper); }
+.wa-bar a:active { background: #0F6E34; transform: scale(.99); }
+.faq__item summary { -webkit-user-select: none; user-select: none; }
+@media (max-width: 760px) {
+  /* la barra de WhatsApp no tapa el pie ni el final de la página */
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+  .cookies { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .wa-bar a { font-size: 1rem; min-height: 50px; }
+  /* el primer pantallazo muestra título, texto y botones; la foto no ocupa media pantalla */
+  .hero__inner { padding-top: 28px; }
+  .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3rem); }
+  .hero__lead { font-size: 1.05rem; margin: 16px 0 24px; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__proof { margin-top: 22px; }
+  .hero__media img { max-width: 100%; aspect-ratio: 4 / 5; max-height: 62svh; object-position: center 15%; }
+  .phead { padding: 44px 0 52px; }
+  .phead h1 { font-size: clamp(2rem, 8.6vw, 2.6rem); }
+  .phead .lead { font-size: 1.05rem; }
+  .crumbs > * { display: inline-block; padding: 10px 0; vertical-align: middle; }
+  .foot__list a, .foot__legal a, .foot__legal .linkbtn { display: inline-block; padding: 8px 0; }
+  .sede__actions .btn, .btn-row .btn { width: 100%; }
+  .split { gap: 36px; }
+  .split__media img { max-height: 70svh; }
+  .press { padding: 28px 0; }
+}
+@media (max-width: 1080px) {
+  .nav { inset: calc(76px + env(safe-area-inset-top, 0px)) 0 0 0; }
+}

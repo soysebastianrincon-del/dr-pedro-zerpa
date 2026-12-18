@@ -57,6 +57,18 @@ MSG = {
   rostro: "Hola Dr. Zerpa, me interesa un rejuvenecimiento facial completo (lifting, párpados, cuello) y me gustaría agendar una valoración.",
 }
 
+# Mensaje de la barra fija del celular según la página en la que está el paciente
+def bar_msg(path)
+  return MSG[:bogota] if path.start_with?("cirugia-plastica-bogota")
+  return MSG[:sd] if path.start_with?("cirugia-plastica-santo-domingo")
+  return MSG[:lifting] if path.start_with?("lifting-facial")
+  return MSG[:intl] if path.start_with?("pacientes-internacionales")
+  pr = PROCEDURES.find { |x| path == "procedimientos/#{x[:slug]}/" }
+  return "Hola Dr. Zerpa, me interesa la #{pr[:name].downcase} y me gustaría agendar una valoración." if pr && %w[blefaroplastia rinoplastia].include?(pr[:slug])
+  return "Hola Dr. Zerpa, me interesa la cirugía de #{pr[:name].downcase.sub('cirugía ', '')} y me gustaría agendar una valoración." if pr
+  MSG[:general]
+end
+
 def wa_url(msg = MSG[:general])
   "https://wa.me/#{WA}?text=#{enc(msg)}"
 end
@@ -208,6 +220,7 @@ def physician_ld
     "description" => "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro, con más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.",
     "url" => SITE + "/", "image" => PHOTO + "dr-editorial.jpg", "logo" => LOGO,
     "medicalSpecialty" => "PlasticSurgery", "telephone" => "+#{WA}", "email" => EMAIL,
+    "hasMap" => "https://www.google.com/maps/search/?api=1&query=Country+Medical+Center+Carrera+19A+82-85+Bogota",
     "memberOf" => { "@type" => "Organization", "name" => "Sociedad Venezolana de Cirugía Plástica" },
     "address" => { "@type" => "PostalAddress", "streetAddress" => "Carrera 19A #82-85, Country Medical Center", "addressLocality" => "Bogotá", "addressRegion" => "Bogotá D.C.", "addressCountry" => "CO" },
     "areaServed" => [
@@ -220,8 +233,13 @@ def physician_ld
   }
 end
 
+def website_ld
+  { "@context" => "https://schema.org", "@type" => "WebSite", "name" => "Dr. Pedro Zerpa · Cirujano plástico", "url" => SITE + "/", "inLanguage" => "es" }
+end
+
 def jsonld(path)
   out = [physician_ld]
+  out << website_ld if path.empty?
   out << breadcrumb_ld(path) unless path.empty?
   out.concat(PAGE_LD[path])
   out.map { |o| %(<script type="application/ld+json">#{JSON.generate(o)}</script>) }.join("\n")
@@ -253,19 +271,22 @@ def layout(path, title, desc, body, opts = {})
   sedes_nav = %(<span class="nav__sedes"><a href="#{rel}cirugia-plastica-bogota/"#{path.start_with?('cirugia-plastica-bogota') ? ' aria-current="page"' : ''}>Bogotá</a><a href="#{rel}cirugia-plastica-santo-domingo/"#{path.start_with?('cirugia-plastica-santo-domingo') ? ' aria-current="page"' : ''}>Santo Domingo</a></span>)
   html_body = body.call(rel)
   robots = (NOINDEX || opts[:noindex]) ? "noindex, nofollow" : "index, follow, max-image-preview:large"
-  og_img = opts[:og] || (PHOTO + "dr-editorial.jpg")
+  og_img = opts[:og] || (PHOTO + "og-dr-pedro-zerpa.jpg")
   <<~HTML
     <!doctype html>
     <html lang="es">
     <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
     <title>#{h(title)}</title>
     <meta name="description" content="#{h(desc)}">
     <link rel="canonical" href="#{SITE}/#{path}">
     <meta name="robots" content="#{robots}">
     <meta name="author" content="Dr. Pedro Zerpa">
     <meta name="theme-color" content="#010C1C">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="geo.region" content="CO-DC">
+    <meta name="geo.placename" content="Bogotá">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta property="og:locale:alternate" content="es_DO">
@@ -274,13 +295,15 @@ def layout(path, title, desc, body, opts = {})
     <meta property="og:description" content="#{h(desc)}">
     <meta property="og:url" content="#{SITE}/#{path}">
     <meta property="og:image" content="#{og_img}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Dr. Pedro Zerpa, cirujano plástico especialista en lifting facial">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@zerpadoctor">
     <link rel="icon" href="#{rel}assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+    <link rel="preload" href="#{rel}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="#{rel}assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="apple-touch-icon" href="#{rel}assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="#{rel}assets/css/styles.css?v=#{VERSION}">
     #{jsonld(path)}
     </head>
@@ -288,7 +311,7 @@ def layout(path, title, desc, body, opts = {})
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="top">
       <div class="wrap top__inner">
-        <a class="brand" href="#{home}" aria-label="Dr. Pedro Zerpa, inicio">
+        <a class="brand" href="#{home}" aria-label="Dr. Pedro Zerpa Cirujano plástico, ir al inicio">
           <span class="brand__txt"><strong>Dr. Pedro Zerpa</strong><small>Cirujano plástico</small></span>
         </a>
         <nav class="nav" id="menu" aria-label="Principal">#{nav}#{sedes_nav}</nav>
@@ -339,8 +362,7 @@ def layout(path, title, desc, body, opts = {})
     </footer>
     <a class="wa-float" href="#{h(wa_url)}" target="_blank" rel="noopener" data-wa="flotante" aria-label="Escribir por WhatsApp">#{WA_ICON}</a>
     <div class="wa-bar">
-      <a href="#{h(wa_url(MSG[:bogota]))}" target="_blank" rel="noopener" data-wa="barra-bogota">#{WA_ICON}<span>Bogotá</span></a>
-      <a href="#{h(wa_url(MSG[:sd]))}" target="_blank" rel="noopener" data-wa="barra-santo-domingo">#{WA_ICON}<span>Santo Domingo</span></a>
+      <a href="#{h(wa_url(bar_msg(path)))}" target="_blank" rel="noopener" data-wa="barra-movil">#{WA_ICON}<span>Agendar valoración por WhatsApp</span></a>
     </div>
     <div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-t" hidden>
       <div class="cookies__inner">
@@ -394,8 +416,8 @@ PAGES = {}
 HOME_FAQ = LIFTING_FAQ.first(3) + [FAQ_GENERAL[7], FAQ_GENERAL[2], FAQ_GENERAL[3]]
 PAGE_LD[""] << faq_ld(HOME_FAQ)
 PAGES[""] = {
-  title: "Dr. Pedro Zerpa | Lifting facial en Bogotá y Santo Domingo",
-  desc: "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro, con más de 20 años de experiencia. Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana.",
+  title: "Dr. Pedro Zerpa, cirujano plástico facial | Bogotá y Santo Domingo",
+  desc: "Cirujano plástico especialista en lifting facial, párpados y rejuvenecimiento del rostro. Más de 20 años de experiencia en Bogotá y Santo Domingo. Agenda tu valoración.",
   body: lambda { |rel| <<~HTML },
     <section class="hero">
       <div class="wrap hero__inner">
@@ -458,7 +480,7 @@ PAGES[""] = {
           <a class="link link--light" href="#{rel}dr-pedro-zerpa/">Conocer al doctor #{ARROW}</a>
         </div>
         <figure class="split__media">
-          <img src="#{rel}assets/img/dr-quote.jpg" alt="Retrato del Dr. Pedro Zerpa" width="1200" height="1800" loading="lazy">
+          <img src="#{rel}assets/img/dr-quote-900.webp" srcset="#{rel}assets/img/dr-quote-600.webp 600w, #{rel}assets/img/dr-quote-900.webp 900w" sizes="(max-width: 960px) 92vw, 560px" alt="Retrato del Dr. Pedro Zerpa, cirujano plástico" width="900" height="1350" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -498,7 +520,7 @@ PAGES[""] = {
     <section class="section section--paper">
       <div class="wrap split">
         <figure class="split__media">
-          <img src="#{rel}assets/img/dr-editorial.jpg" alt="Dr. Pedro Zerpa, cirujano plástico" width="1200" height="1800" loading="lazy">
+          <img src="#{rel}assets/img/dr-editorial-900.webp" srcset="#{rel}assets/img/dr-editorial-600.webp 600w, #{rel}assets/img/dr-editorial-900.webp 900w" sizes="(max-width: 960px) 92vw, 560px" alt="Dr. Pedro Zerpa, cirujano plástico facial en Bogotá" width="900" height="1350" loading="lazy" decoding="async">
         </figure>
         <div class="split__text">
           <h2>¿Vives en Estados Unidos, Puerto Rico o en otro país?</h2>
@@ -601,7 +623,7 @@ PAGE_LD["lifting-facial/"] << procedure_ld("Lifting facial", "Cirugía de liftin
 PAGE_LD["lifting-facial/"] << faq_ld(SERVICES["lifting-facial"][:faq])
 PAGES["lifting-facial/"] = {
   title: "Lifting facial en Bogotá y Santo Domingo | Dr. Pedro Zerpa",
-  desc: "Lifting facial con el Dr. Pedro Zerpa, cirujano plástico especialista. Tipos, candidatos, recuperación semana a semana y resultados. Bogotá y Santo Domingo.",
+  desc: "Lifting facial y de cuello con el Dr. Pedro Zerpa en Bogotá y Santo Domingo: tipos, técnica, recuperación semana a semana y resultados naturales. Agenda tu valoración.",
   body: lambda { |rel|
     service_body(rel, "lifting-facial", page_head(rel, "Lifting facial en Bogotá y Santo Domingo", "Rostro y cuello descansados, con un resultado que se ve natural. Es la especialidad del Dr. Pedro Zerpa. Aquí encuentras todo lo que necesitas saber antes de tu valoración.", [[nil, "Lifting facial"]], rel + "assets/img/facial_service.avif", "Rostro descansado y natural, el objetivo del lifting facial")) +
       cta_band("Recupera tu rostro descansado", "Agenda tu valoración de lifting facial en Bogotá o en Santo Domingo. Te respondemos en menos de 24 horas.")
@@ -632,7 +654,7 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt, why_ti
   PAGE_LD[path] << procedure_ld("Lifting facial en #{city}", "Lifting facial con el Dr. Pedro Zerpa en #{city}, #{country}.", path)
   {
     title: "Cirujano plástico en #{city} | Lifting facial · Dr. Pedro Zerpa",
-    desc: "Dr. Pedro Zerpa, cirujano plástico especialista en lifting facial en #{city}, #{country}. Más de 20 años de experiencia. También blefaroplastia, rinoplastia y contorno corporal.",
+    desc: "Cirujano plástico en #{city} especialista en lifting facial y párpados. Más de 20 años de experiencia. Valoración presencial o por videollamada con el Dr. Pedro Zerpa.",
     body: lambda { |rel| <<~HTML },
       #{page_head(rel, "Cirujano plástico en #{city}, especialista en lifting facial", intro, [[nil, city]])}
       <section class="section">
@@ -648,7 +670,7 @@ def sede_page(city, country, path, msg, place, intro, extra, pending_txt, why_ti
             </div>
           </div>
           <figure class="split__media">
-            <img src="#{rel}assets/img/#{img}" alt="Dr. Pedro Zerpa, cirujano plástico en #{city}" width="1200" height="1800" loading="lazy">
+            <img src="#{rel}assets/img/#{img}" alt="Dr. Pedro Zerpa, cirujano plástico en #{city}" width="440" height="660" loading="lazy" decoding="async">
           </figure>
         </div>
       </section>
@@ -694,7 +716,7 @@ PAGES["cirugia-plastica-santo-domingo/"] = sede_page(
   "PENDIENTE: nombre y dirección de la clínica en Santo Domingo, cada cuánto viaja el doctor (fechas o temporadas), si tiene exequátur vigente en República Dominicana y si hay un número de WhatsApp o teléfono dominicano.",
   "Por qué operarte en Santo Domingo",
   ["Vuelos cortos desde Nueva York, Nueva Jersey, Boston, Miami y Puerto Rico", "Te recuperas cerca de tu familia si eres dominicano y vives fuera", "El mismo cirujano y el mismo criterio que en Bogotá", "Primera valoración por videollamada antes de viajar"],
-  "dr-editorial.jpg"
+  "dr-editorial-900.webp"
 )
 
 # ================================================================ PROCEDIMIENTOS
@@ -729,10 +751,10 @@ end
 INTL_FAQ = FAQ_GENERAL.values_at(2, 8, 5, 7, 3, 9)
 PAGE_LD["pacientes-internacionales/"] << faq_ld(INTL_FAQ)
 PAGES["pacientes-internacionales/"] = {
-  title: "Cirugía plástica para pacientes internacionales | Dr. Pedro Zerpa",
-  desc: "Opérate con el Dr. Pedro Zerpa en Bogotá o Santo Domingo viniendo desde otro país. Valoración por videollamada, apoyo con la estancia y seguimiento a distancia.",
+  title: "Cirugía plástica desde EE. UU. y el exterior | Dr. Pedro Zerpa",
+  desc: "¿Vives en EE. UU., Puerto Rico o Europa? Opérate con el Dr. Pedro Zerpa en Bogotá o Santo Domingo: valoración por videollamada, plan por escrito y seguimiento.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Pacientes internacionales", "Opérate con el Dr. Zerpa en Bogotá o en Santo Domingo con un plan claro desde tu país: valoración por videollamada, todo por escrito antes de viajar y seguimiento cuando vuelves a casa.", [[nil, "Pacientes internacionales"]])}
+    #{page_head(rel, "Cirugía plástica para pacientes internacionales", "Opérate con el Dr. Zerpa en Bogotá o en Santo Domingo con un plan claro desde tu país: valoración por videollamada, todo por escrito antes de viajar y seguimiento cuando vuelves a casa.", [[nil, "Pacientes internacionales"]])}
     <section class="section">
       <div class="wrap">
         <ol class="steps steps--intl">
@@ -778,14 +800,14 @@ PAGES["pacientes-internacionales/"] = {
 
 # ================================================================ EL DOCTOR
 PAGES["dr-pedro-zerpa/"] = {
-  title: "Dr. Pedro Zerpa | Cirujano plástico especialista en lifting facial",
-  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico especialista en lifting facial, más de 20 años de experiencia y más de 2.000 pacientes. Bogotá y Santo Domingo.",
+  title: "Dr. Pedro Zerpa: trayectoria y medios | Cirujano plástico facial",
+  desc: "Conoce al Dr. Pedro Zerpa, \"El Cirujano De America\": cirujano plástico facial con más de 20 años de experiencia, más de 2.000 pacientes y presencia en Univision y Telemundo.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Dr. Pedro Zerpa", "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro. Más de 20 años de experiencia y más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
+    #{page_head(rel, "Dr. Pedro Zerpa, cirujano plástico facial", "Cirujano plástico especialista en lifting facial y rejuvenecimiento del rostro. Más de 20 años de experiencia y más de 2.000 pacientes en Bogotá y Santo Domingo.", [[nil, "El doctor"]])}
     <section class="section">
       <div class="wrap split">
         <figure class="split__media">
-          <img src="#{rel}assets/img/dr-editorial.jpg" alt="Dr. Pedro Zerpa, cirujano plástico" width="1200" height="1800" loading="lazy">
+          <img src="#{rel}assets/img/dr-editorial-900.webp" srcset="#{rel}assets/img/dr-editorial-600.webp 600w, #{rel}assets/img/dr-editorial-900.webp 900w" sizes="(max-width: 960px) 92vw, 560px" alt="Dr. Pedro Zerpa, cirujano plástico facial en Bogotá" width="900" height="1350" loading="lazy" decoding="async">
         </figure>
         <div class="split__text">
           <h2>No se trata de cambiarte. Se trata de recuperar tu esencia.</h2>
@@ -820,9 +842,9 @@ ALL_FAQ = LIFTING_FAQ + FAQ_GENERAL.reject { |q, _| q.start_with?("¿En qué ciu
 PAGE_LD["preguntas-frecuentes/"] << faq_ld(ALL_FAQ)
 PAGES["preguntas-frecuentes/"] = {
   title: "Preguntas frecuentes sobre lifting facial y cirugía plástica | Dr. Zerpa",
-  desc: "Respuestas sobre lifting facial, recuperación, costos, resultados y cirugía en Bogotá y Santo Domingo con el Dr. Pedro Zerpa.",
+  desc: "Cuánto dura la recuperación de un lifting, cuánto cuesta, si se ve natural y cómo operarte viniendo de otro país. Respuestas del equipo del Dr. Pedro Zerpa.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Preguntas frecuentes", "Lo que más nos preguntan antes de una valoración. Si tu duda no está aquí, escríbenos por WhatsApp.", [[nil, "Preguntas frecuentes"]])}
+    #{page_head(rel, "Preguntas frecuentes sobre lifting facial y cirugía plástica", "Lo que más nos preguntan antes de una valoración. Si tu duda no está aquí, escríbenos por WhatsApp.", [[nil, "Preguntas frecuentes"]])}
     <section class="section">
       <div class="wrap faq-wrap faq-wrap--solo">
         <h2 class="faq__group">Lifting facial</h2>
@@ -837,22 +859,22 @@ PAGES["preguntas-frecuentes/"] = {
 
 # ================================================================ CONTACTO
 PAGES["contacto/"] = {
-  title: "Contacto y valoración | Dr. Pedro Zerpa · Bogotá y Santo Domingo",
-  desc: "Agenda tu valoración con el Dr. Pedro Zerpa en Bogotá o Santo Domingo. WhatsApp #{WA_TXT}. Respuesta en menos de 24 horas.",
+  title: "Agenda tu valoración con el Dr. Pedro Zerpa | Bogotá y Santo Domingo",
+  desc: "Agenda tu valoración de lifting facial o cirugía plástica con el Dr. Pedro Zerpa en Bogotá o Santo Domingo. WhatsApp #{WA_TXT}. Respuesta en menos de 24 horas.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Agenda tu valoración", "Llena estos datos y se abre WhatsApp con tu mensaje listo. Te respondemos en menos de 24 horas.", [[nil, "Contacto"]])}
+    #{page_head(rel, "Agenda tu valoración con el Dr. Zerpa", "Llena estos datos y se abre WhatsApp con tu mensaje listo. Te respondemos en menos de 24 horas.", [[nil, "Contacto"]])}
     <section class="section">
       <div class="wrap split split--form">
         <form class="form reveal" id="form-valoracion" novalidate data-politica="#{rel}politica-de-datos/">
           <div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></div>
           <div class="field">
             <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80">
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80">
             <p class="field__err" hidden>Escribe tu nombre.</p>
           </div>
           <div class="field">
             <label for="f-pais">País o ciudad donde vives</label>
-            <input id="f-pais" name="pais" type="text" autocomplete="country-name" required maxlength="80">
+            <input id="f-pais" name="pais" type="text" autocomplete="country-name" autocapitalize="words" enterkeyhint="done" required maxlength="80">
             <p class="field__err" hidden>Cuéntanos desde dónde nos escribes.</p>
           </div>
           <fieldset class="field">
@@ -967,6 +989,13 @@ not_found = lambda { |rel| <<~HTML }
   </section>
 HTML
 File.write(File.join(OUT, "404.html"), layout("", "Página no encontrada | Dr. Pedro Zerpa", "La página que buscas no existe.", not_found, noindex: true, abs: true).sub(%(<link rel="canonical" href="#{SITE}/">), ""))
+
+# Direcciones de la web anterior (drpedrozerpa.com) que Google ya conoce: llevan a la página nueva.
+# En el hosting definitivo conviene además una redirección 301 de servidor.
+{ "politica-de-privacidad/" => "politica-de-datos/", "terminos-y-condiciones/" => "politica-de-datos/" }.each do |from, to|
+  FileUtils.mkdir_p(File.join(OUT, from))
+  File.write(File.join(OUT, from, "index.html"), %(<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Política de tratamiento de datos | Dr. Pedro Zerpa</title><link rel="canonical" href="#{SITE}/#{to}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=../#{to}"></head><body><p><a href="../#{to}">Ir a la política de tratamiento de datos</a></p></body></html>\n))
+end
 
 # robots y sitemap
 File.write(File.join(OUT, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: #{SITE}/sitemap.xml\n")
