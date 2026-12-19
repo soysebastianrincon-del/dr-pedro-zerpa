@@ -356,6 +356,7 @@ def layout(path, title, desc, body, opts = {})
       </div>
       <div class="wrap foot__legal">
         <p>© #{Time.now.year} #{h(LEGAL_NAME)}#{legal_id(" · ")} · #{h(LEGAL_ADDR)} · #{WA_TXT} · #{EMAIL}</p>
+        <p>Diseño web: <a href="https://agenciasincemarketing.com/" target="_blank" rel="noopener" title="Since, agencia de marketing digital en Colombia">Since</a></p>
         <p><a href="#{rel}politica-de-datos/">Política de tratamiento de datos</a> · <button type="button" class="linkbtn" data-cookies-open>Configurar cookies</button></p>
         <p class="foot__note">Los resultados varían en cada paciente. La información de este sitio no reemplaza una valoración médica.</p>
       </div>
