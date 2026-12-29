@@ -485,3 +485,12 @@ h1, h2, h3, .brand__txt strong, .nav__sub a strong, .nav > a, .nav__top, .rows__
 
 /* Retratos del doctor: el recorte conserva la cabeza y el aire de arriba */
 .split__media img, .hero__media img, .phead__media img { object-position: center top; }
+
+/* menú de procedimientos en dos columnas: rostro y cuerpo */
+.nav__colname { margin: 6px 12px 4px; font-size: .78rem; color: var(--muted); }
+@media (min-width: 1081px) {
+  .nav__sub { width: 600px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 4px; }
+}
+@media (max-width: 1080px) { .nav__colname { color: rgba(244, 238, 236, .55); margin: 14px 0 2px; } }
+.rows__group { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: 0 0 8px; }
+.rows + .rows__group { margin-top: 48px; }

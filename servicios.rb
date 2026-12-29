@@ -39,10 +39,11 @@ SERVICES["lifting-facial"] = {
         ["Lifting facial completo", "Trabaja mejillas, línea de la mandíbula y cuello en una misma cirugía. Es el indicado cuando la flacidez compromete todo el tercio medio e inferior del rostro."],
         ["Mini lifting", "Una versión más limitada, con incisiones más cortas, para flacidez leve o inicial, sobre todo en la mandíbula. Su efecto es más discreto y su recuperación, más corta."],
         ["Lifting de cuello", "Se enfoca en la piel sobrante, la grasa y las bandas del cuello. Muchas veces se hace junto con el lifting facial para que rostro y cuello queden en armonía."],
-        ["Lifting de tercio medio", "Reposiciona las mejillas y suaviza el surco nasogeniano cuando el descenso está concentrado en esa zona."],
+        ["Rejuvenecimiento de tercio medio", "Reposiciona las mejillas y suaviza el surco nasogeniano y la ojera cuando el descenso está concentrado en esa zona."],
+        ["Lifting de tercio superior", "Sube las cejas y suaviza la frente cuando lo que envejece es la mirada desde arriba."],
       ] },
       "En la valoración el doctor revisa tu rostro, te explica qué tipo de lifting conviene y por qué, y qué resultado es realista esperar.",
-      { pend: "PENDIENTE: confirmar con el doctor la técnica que usa (plano profundo / deep plane, SMAS, ponytail lift u otra) y cuáles de estas variantes realiza, para nombrarlas tal cual." },
+      { pend: "PENDIENTE: confirmar con el doctor la técnica que usa (plano profundo / deep plane, SMAS, ponytail lift u otra) y si hace mini lifting." },
     ]],
     ["tecnica", "La técnica se elige por tu anatomía, no por moda", [
       "En redes se habla del lifting de plano profundo (deep plane) como si fuera lo último, y de técnicas nuevas cada pocos meses. El Dr. Zerpa lo explica así: el plano profundo tiene décadas de historia, y ninguna técnica es la mejor para todos los rostros.",
@@ -55,7 +56,7 @@ SERVICES["lifting-facial"] = {
     ]],
     ["combinar", "Rejuvenecimiento facial completo", [
       "Un rostro no envejece por partes. Cuando además de la flacidez hay mirada cansada o pérdida de volumen, el doctor puede proponerte un plan de rostro completo, en la misma cirugía o por etapas:",
-      { checks: ["Lifting facial y de cuello, para mejillas, mandíbula y cuello", "Cirugía de párpados (blefaroplastia), para la mirada cansada o las bolsas", "Injerto de tu propia grasa en el rostro (lipotransferencia), para devolver volumen perdido", "Rinoplastia, cuando también quieres armonizar la nariz"] },
+      { checks: ["Lifting facial y de cuello, para mejillas, mandíbula y cuello", "Rejuvenecimiento ocular (blefaroplastia), para la mirada cansada o las bolsas", "Lifting de tercio superior, para cejas caídas y frente marcada", "Injerto de tu propia grasa en el rostro (lipotransferencia), para devolver volumen perdido"] },
       "Combinar procedimientos puede reducir el número de cirugías y de recuperaciones, pero no siempre es lo indicado. El doctor te dice qué tiene sentido hacer junto y qué conviene separar.",
       { pend: "PENDIENTE: confirmar si el doctor ofrece tratamientos de piel después de la cirugía (láser, peeling) para nombrarlos." },
     ]],
@@ -114,12 +115,17 @@ SERVICES["lifting-facial"] = {
   ],
 }
 
-# ============================================================== BLEFAROPLASTIA
+# ============================================================== REJUVENECIMIENTO OCULAR
 # Fuente: publicación del doctor en Instagram (30 nov 2026) y su perfil de Doctoralia.
-SERVICES["blefaroplastia"] = {
-  name: "Blefaroplastia",
+SERVICES["rejuvenecimiento-ocular"] = {
+  name: "Rejuvenecimiento ocular",
   sections: [
-    ["que-es", "Qué es la blefaroplastia", [
+    ["que-es-ocular", "Qué es el rejuvenecimiento ocular", [
+      "La mirada es lo primero que se ve en un rostro y, muchas veces, lo primero que envejece. El rejuvenecimiento ocular no es una sola cirugía: es un plan para toda la zona de los ojos, que puede incluir los párpados de arriba, los de abajo, las bolsas, la ojera hundida y la transición entre el párpado y la mejilla.",
+      "La cirugía central es la blefaroplastia. Según tu caso, se acompaña de otros gestos, como reposicionar o injertar grasa en la ojera, o de un lifting de cejas cuando lo que pesa sobre el párpado es la ceja caída.",
+      { pend: "PENDIENTE: confirmar con el doctor qué incluye su rejuvenecimiento ocular además de la blefaroplastia (cantopexia, reposición de grasa, lipotransferencia en la ojera, otros)." },
+    ]],
+    ["que-es", "La blefaroplastia", [
       "La blefaroplastia es la cirugía de los párpados. Retira el exceso de piel del párpado superior y, cuando hace falta, corrige las bolsas del párpado inferior. Son dos de las razones más comunes por las que una mirada se ve cansada, triste o mayor de lo que eres.",
       "El criterio del Dr. Zerpa es el mismo que en el lifting: que tu mirada se vea más descansada y conserve su expresión natural. Nada de ojos \"redondos\" ni de mirada de sorpresa.",
     ]],
@@ -135,8 +141,8 @@ SERVICES["blefaroplastia"] = {
       ] },
       { pend: "PENDIENTE: confirmar con el doctor qué abordajes usa en la blefaroplastia inferior y si la hace con anestesia local o general." },
     ]],
-    ["combinar", "Sola o junto al lifting facial", [
-      "La blefaroplastia se puede hacer sola. Cuando además hay flacidez en mejillas y cuello, muchas veces se hace en la misma cirugía que el lifting facial para que el rejuvenecimiento sea completo y en armonía: una mirada fresca en un rostro todavía caído, o al revés, se nota.",
+    ["combinar", "Sola o junto a otros procedimientos", [
+      "La blefaroplastia se puede hacer sola. Cuando la ceja está caída, se combina con el lifting de tercio superior; cuando la ojera se une a una mejilla descendida, con el rejuvenecimiento de tercio medio; y cuando además hay flacidez en mejillas y cuello, con el lifting facial. Una mirada fresca en un rostro todavía caído, o al revés, se nota.",
     ]],
     ["candidatos", "¿Eres candidata o candidato?", [
       { checks: ["Te dicen que te ves cansada o cansado aunque hayas dormido bien", "Tienes piel sobrante o bolsas en los párpados", "Buena salud general y sin enfermedades de los ojos sin controlar", "Expectativas realistas: una mirada descansada, no otra mirada"] },
@@ -165,64 +171,190 @@ SERVICES["blefaroplastia"] = {
   ],
 }
 
-# ============================================================== RINOPLASTIA
-SERVICES["rinoplastia"] = {
-  name: "Rinoplastia",
+# ============================================================== LIFTING DE CUELLO
+# Contenido médico general. Lo específico del doctor (técnica, anestesia) queda como pendiente.
+SERVICES["lifting-de-cuello"] = {
+  name: "Lifting de cuello",
   sections: [
-    ["que-es", "Qué es la rinoplastia", [
-      "La rinoplastia es la cirugía que cambia la forma de la nariz para que quede en armonía con el resto del rostro. Puede reducir o aumentar su tamaño, quitar la giba del dorso, afinar o levantar la punta, estrechar las fosas nasales o corregir una desviación.",
-      "Cuando además hay problemas para respirar por la nariz, por ejemplo por un tabique desviado, se corrigen en la misma cirugía. A eso se le llama rinoplastia funcional o rinoseptoplastia.",
-      "El objetivo no es una \"nariz de catálogo\", sino una nariz que se vea como si siempre hubiera sido tuya.",
+    ["que-es", "Qué es el lifting de cuello", [
+      "El lifting de cuello, o cervicoplastia, es la cirugía que devuelve la definición al cuello y a la línea de la mandíbula. Corrige la piel sobrante, la grasa acumulada debajo del mentón y las bandas verticales que aparecen cuando el músculo del cuello (el platisma) se separa con los años.",
+      "Es una de las zonas que más delata la edad, y una de las que menos mejora con cremas, rellenos o tratamientos de piel. Cuando la flacidez es real, la solución es quirúrgica.",
     ]],
-    ["que-cambia", "Qué se puede cambiar", [
-      { checks: ["La giba o \"joroba\" del dorso nasal", "Una punta caída, ancha o poco definida", "El ancho de la nariz o de las fosas nasales", "El ángulo entre la nariz y el labio", "Una nariz desviada o asimétrica, por nacimiento o por un golpe", "La respiración, cuando el tabique o los cornetes la obstruyen"] },
+    ["que-corrige", "Qué corrige", [
+      { checks: ["Papada que no baja con dieta ni ejercicio", "Piel suelta en el cuello, el llamado \"cuello de pavo\"", "Bandas verticales marcadas en el cuello", "Ángulo entre el cuello y la mandíbula poco definido", "Descolgamiento en la línea de la mandíbula"] },
     ]],
-    ["tipos", "Tipos de rinoplastia", [
+    ["como-se-hace", "Cómo se hace", [
       { defs: [
-        ["Rinoplastia estética", "Cambia la forma y el tamaño de la nariz para mejorar su proporción con el rostro."],
-        ["Rinoplastia funcional (rinoseptoplastia)", "Corrige la forma y, en la misma cirugía, el tabique u otras causas de obstrucción para respirar mejor."],
-        ["Rinoplastia abierta o cerrada", "Son dos formas de acceder a la estructura de la nariz. En la cerrada todas las incisiones van por dentro; en la abierta se añade una pequeña incisión en la columela (entre las fosas nasales) que casi no se nota. El doctor elige según lo que haya que corregir."],
-        ["Rinoplastia secundaria", "Es la que se hace para corregir el resultado de una rinoplastia anterior. Suele ser más compleja y requiere una valoración cuidadosa."],
+        ["Retiro de grasa", "Se elimina la grasa que sobra debajo del mentón, con liposucción o de forma directa, según el caso."],
+        ["Reparación del músculo (platismaplastia)", "Se unen y tensan los bordes del músculo del cuello para borrar las bandas y marcar el ángulo."],
+        ["Retiro de piel", "La piel que sobra se redistribuye y se retira por incisiones escondidas detrás de las orejas y, a veces, una pequeña debajo del mentón."],
       ] },
-      { pend: "PENDIENTE: confirmar con el doctor qué abordaje usa con más frecuencia y si realiza rinoplastias secundarias." },
+      "No todos los cuellos necesitan los tres pasos. El doctor decide en la valoración qué necesita el tuyo.",
+      { pend: "PENDIENTE: confirmar con el doctor la técnica que usa en el cuello y si lo hace con anestesia general o sedación." },
+    ]],
+    ["combinar", "Solo o junto al lifting facial", [
+      "El cuello se puede operar solo cuando el rostro todavía está firme. Si las mejillas y la mandíbula también han descendido, lo habitual es hacerlo en la misma cirugía que el lifting facial, para que cara y cuello queden en armonía.",
     ]],
     ["candidatos", "¿Eres candidata o candidato?", [
-      { checks: ["Quieres cambiar la forma o el tamaño de tu nariz", "Tienes dificultad para respirar por la nariz", "Tu rostro ya terminó de crecer (por lo general, después de la adolescencia)", "Buena salud general y expectativas realistas"] },
-      "En la valoración el doctor analiza tu nariz en relación con todo tu rostro: frente, ojos, labios y mentón. A veces un pequeño ajuste en otra zona equilibra mejor el perfil que un cambio grande en la nariz.",
-    ]],
-    ["valoracion", "Cómo es la valoración", [
-      { steps: [
-        ["Lo que te molesta y lo que esperas", "Qué te gustaría cambiar y cómo respiras hoy."],
-        ["Examen de la nariz por fuera y por dentro", "Forma, piel, cartílagos, tabique y vía aérea."],
-        ["Análisis de tu perfil", "Proporción con el resto del rostro, de frente y de perfil."],
-        ["Plan por escrito", "Qué se hará, en qué ciudad, fechas, exámenes previos y costos."],
-      ] },
-    ]],
-    ["cirugia", "El día de la cirugía", [
-      "La rinoplastia se hace en clínica y con anestesiólogo. Al terminar, la nariz queda protegida con una férula externa, que suele llevarse alrededor de una semana. Según el caso, puede colocarse algún soporte interno los primeros días.",
-      "En la mayoría de los casos te vas a casa el mismo día, con indicaciones por escrito.",
+      { checks: ["Te molesta la papada o la flacidez del cuello en fotos y de perfil", "Tu peso está estable", "Buena salud general, o enfermedades crónicas bien controladas", "No fumas, o puedes dejar de fumar antes y después de la cirugía"] },
     ]],
     ["recuperacion", "Recuperación", [
       { steps: [
-        ["Primeros días", "Inflamación y algunos morados alrededor de los ojos, congestión nasal. Reposo con la cabeza elevada. Control a las 24 horas."],
-        ["Días 7 a 10", "Reposo activo de 7 a 10 días. Se retira la férula y puedes volver a actividades tranquilas y, en muchos casos, al trabajo."],
-        ["Semanas 2 a 6", "Los morados desaparecen. Se evita el ejercicio fuerte, los golpes y usar gafas pesadas hasta que el doctor lo autorice."],
-        ["Meses 6 a 12", "La inflamación de la punta baja poco a poco. El resultado se considera estable entre los 6 y 12 meses."],
+        ["Primeros días", "Inflamación y sensación de tirantez. Prenda de compresión en el cuello y cabeza elevada al dormir. Control a las 24 horas."],
+        ["Primera y segunda semana", "Retiro de puntos según el caso. La mayoría vuelve a actividades tranquilas."],
+        ["Semanas 2 y 3", "Baja la mayor parte de la inflamación y puedes retomar tu vida social."],
+        ["Meses 3 a 6", "El cuello termina de asentarse y las cicatrices maduran."],
       ] },
       CONTROLES,
     ]],
     ["riesgos", "Riesgos posibles", [
       RIESGOS_INTRO,
-      "En la rinoplastia, los más conocidos son: sangrado, inflamación prolongada de la punta, pequeñas asimetrías, cambios temporales de sensibilidad, dificultad para respirar mientras baja la inflamación y, en algunos casos, la necesidad de un retoque.",
+      "En el lifting de cuello, los más conocidos son: hematoma, inflamación prolongada, adormecimiento temporal de la piel, irregularidades del contorno, cicatrices más visibles de lo esperado y, con poca frecuencia, lesión temporal de un nervio que mueve el labio inferior.",
     ]],
   ],
   faq: [
-    ["¿La rinoplastia mejora la respiración?", "Si hay una causa de obstrucción como el tabique desviado, se puede corregir en la misma cirugía (rinoseptoplastia). En la valoración se revisa cómo respiras."],
-    ["¿Cuánto dura la recuperación de la rinoplastia?", "Reposo activo de 7 a 10 días. La mayor parte de la inflamación baja en las primeras semanas, y el resultado se considera estable entre los 6 y 12 meses."],
-    ["¿Me van a quedar cicatrices?", "En la rinoplastia cerrada las incisiones van por dentro de la nariz. En la abierta queda una pequeña cicatriz en la columela que, con el tiempo, casi no se nota."],
-    ["¿Desde qué edad se puede hacer?", "Cuando el rostro terminó de crecer, por lo general después de la adolescencia. En menores de edad se valora cada caso con sus padres o acudientes."],
-    ["¿Se ve natural?", "Ese es el objetivo: una nariz en armonía con tu rostro, que respete tus rasgos y tu origen. Los resultados varían en cada paciente."],
-    ["¿Cuánto cuesta una rinoplastia?", "El valor depende de lo que haya que corregir y se entrega por escrito después de la valoración."],
+    ["¿Se notan las cicatrices del lifting de cuello?", "Van escondidas detrás de las orejas y, cuando hace falta, en un pliegue debajo del mentón. Con el tiempo quedan muy discretas."],
+    ["¿Puedo hacer solo el cuello, sin la cara?", "Sí, cuando el rostro todavía está firme. Si las mejillas y la mandíbula también bajaron, el doctor te recomendará hacerlo junto con el lifting facial para que el resultado sea armónico."],
+    ["¿La liposucción de papada es lo mismo?", "No. La liposucción solo retira grasa. Si además hay piel suelta o bandas en el cuello, la liposucción sola no las corrige y puede incluso dejar la piel más floja."],
+    ["¿Cuánto dura la recuperación?", "Para la vida social, entre 2 y 3 semanas. El resultado final se aprecia entre los 3 y 6 meses."],
+    ["¿Cuánto cuesta un lifting de cuello?", "Depende de lo que necesite tu cuello y de si se combina con el lifting facial. El valor se entrega por escrito después de la valoración."],
+  ],
+}
+
+# ============================================================== LIFTING DE TERCIO SUPERIOR
+SERVICES["lifting-tercio-superior"] = {
+  name: "Lifting de tercio superior",
+  sections: [
+    ["que-es", "Qué es el lifting de tercio superior", [
+      "El tercio superior del rostro va de la línea del cabello hasta las cejas. Con los años, las cejas bajan, sobre todo en la cola, y la frente se llena de arrugas por el esfuerzo de levantarlas. El resultado es una mirada cansada, seria o triste, aunque no lo estés.",
+      "El lifting de tercio superior, también llamado lifting frontal o de cejas, reposiciona las cejas y suaviza la frente para abrir la mirada.",
+    ]],
+    ["que-corrige", "Qué corrige", [
+      { checks: ["Cejas caídas, sobre todo en la parte de afuera", "Piel que cae sobre el párpado de arriba por la ceja descendida", "Arrugas horizontales en la frente", "Ceño marcado entre las cejas", "Mirada cansada o seria que no mejora con toxina botulínica"] },
+      "Muchas personas creen que necesitan una cirugía de párpados cuando en realidad lo que cae es la ceja. Distinguirlo es parte de la valoración.",
+    ]],
+    ["como-se-hace", "Cómo se hace", [
+      { defs: [
+        ["Endoscópico", "Con incisiones pequeñas escondidas dentro del cabello y una cámara, se liberan y elevan los tejidos de la frente y las cejas."],
+        ["Temporal", "Se trabaja solo la cola de la ceja, con incisiones en la zona de la sien, cuando el descenso está concentrado ahí."],
+        ["En la línea del cabello", "Se hace en el borde del cabello. Permite elevar las cejas sin alargar la frente, y en algunos casos combinarlo con una frontoreducción."],
+      ] },
+      "El objetivo es una ceja en su lugar, no una cara de sorpresa permanente.",
+      { pend: "PENDIENTE: confirmar con el doctor qué técnicas de lifting de tercio superior realiza y con qué tipo de anestesia." },
+    ]],
+    ["combinar", "Junto a otros procedimientos", [
+      "Se combina con frecuencia con la blefaroplastia superior, dentro de un rejuvenecimiento ocular, y con el lifting facial cuando se busca un rejuvenecimiento completo.",
+    ]],
+    ["candidatos", "¿Eres candidata o candidato?", [
+      { checks: ["Tus cejas están más bajas que antes", "Te dicen que te ves cansada, cansado o bravo sin estarlo", "Buena salud general", "Expectativas realistas: una mirada descansada, no otra cara"] },
+    ]],
+    ["recuperacion", "Recuperación", [
+      { steps: [
+        ["Primeros días", "Inflamación en frente y párpados, a veces con morados que bajan hacia los ojos. Cabeza elevada al dormir. Control a las 24 horas."],
+        ["Primera semana", "Retiro de puntos o grapas según la técnica. Puede haber adormecimiento en la frente y el cuero cabelludo."],
+        ["Semanas 2 y 3", "Vuelves a tu vida social. El adormecimiento mejora poco a poco."],
+        ["Meses 3 a 6", "Las cejas se asientan en su posición final."],
+      ] },
+      CONTROLES,
+    ]],
+    ["riesgos", "Riesgos posibles", [
+      RIESGOS_INTRO,
+      "En el lifting de tercio superior, los más conocidos son: adormecimiento o picazón temporal del cuero cabelludo, asimetría de cejas, caída temporal de cabello cerca de las incisiones, elevación mayor o menor a la esperada y, con poca frecuencia, debilidad temporal para levantar la ceja.",
+    ]],
+  ],
+  faq: [
+    ["¿Se notan las cicatrices?", "Según la técnica, van escondidas dentro del cabello, en la sien o en el borde del cabello, donde se disimulan."],
+    ["¿Es lo mismo que la toxina botulínica?", "No. La toxina relaja el músculo y suaviza arrugas por unos meses. La cirugía reposiciona la ceja y el efecto dura años."],
+    ["¿Necesito párpados o cejas?", "Depende de qué está cayendo. El doctor lo revisa en la valoración; a veces hace falta lo uno, lo otro o ambos."],
+    ["¿Cuánto cuesta?", "Depende de la técnica y de si se combina con otros procedimientos. El valor se entrega por escrito después de la valoración."],
+  ],
+}
+
+# ============================================================== REJUVENECIMIENTO DE TERCIO MEDIO
+SERVICES["rejuvenecimiento-tercio-medio"] = {
+  name: "Rejuvenecimiento de tercio medio",
+  sections: [
+    ["que-es", "Qué es el tercio medio", [
+      "El tercio medio del rostro va de los párpados de abajo hasta la comisura de la boca: mejillas, pómulos, ojeras y surcos que bajan de la nariz a la boca. Es la zona que más volumen y soporte pierde con los años.",
+      "Cuando las mejillas descienden, la ojera se marca, aparece un surco entre el párpado y la mejilla y el surco nasogeniano se hace más profundo. El rostro se ve cansado y \"aplanado\".",
+    ]],
+    ["que-corrige", "Qué corrige", [
+      { checks: ["Mejillas y pómulos caídos o aplanados", "Surco nasogeniano profundo", "Ojera hundida y la línea que separa el párpado de la mejilla", "Pérdida de volumen después de bajar mucho de peso", "Aspecto cansado que los rellenos ya no corrigen bien"] },
+    ]],
+    ["como-se-hace", "Cómo se hace", [
+      "El rejuvenecimiento de tercio medio combina dos cosas, según lo que necesite tu rostro:",
+      { defs: [
+        ["Reposicionar", "Volver a subir las mejillas a su lugar. Puede hacerse como un lifting de tercio medio o dentro de un lifting facial."],
+        ["Devolver volumen", "Injertar tu propia grasa (lipotransferencia) en pómulos, ojeras y surcos, en lugar de llenar con rellenos."],
+      ] },
+      "Coherente con su criterio de \"más criterio, menos relleno\", el doctor prefiere reposicionar y usar tu propia grasa antes que sumar ácido hialurónico.",
+      { pend: "PENDIENTE: confirmar con el doctor por qué vía hace el lifting de tercio medio (párpado inferior, sien, dentro del lifting facial) y cómo combina la lipotransferencia." },
+    ]],
+    ["combinar", "Junto a otros procedimientos", [
+      "El tercio medio se une con la mirada y con la mandíbula, así que muchas veces se trabaja junto con el rejuvenecimiento ocular o el lifting facial. El plan se define en la valoración.",
+    ]],
+    ["candidatos", "¿Eres candidata o candidato?", [
+      { checks: ["Tus mejillas han bajado o perdido volumen", "Te marcan la ojera y el surco aunque descanses", "Bajaste mucho de peso y tu rostro se ve más delgado y caído", "Buena salud general y peso estable"] },
+    ]],
+    ["recuperacion", "Recuperación", [
+      { steps: [
+        ["Primeros días", "Inflamación en mejillas y párpados de abajo, con algunos morados. Cabeza elevada al dormir. Control a las 24 horas."],
+        ["Primera semana", "Retiro de puntos según el caso. Actividades tranquilas."],
+        ["Semanas 2 y 3", "Baja la mayor parte de la inflamación. Si hubo injerto de grasa, parte del volumen inicial se reabsorbe; es normal."],
+        ["Meses 3 a 6", "El volumen y la posición de las mejillas se estabilizan."],
+      ] },
+      CONTROLES,
+    ]],
+    ["riesgos", "Riesgos posibles", [
+      RIESGOS_INTRO,
+      "En el tercio medio, los más conocidos son: inflamación prolongada, asimetrías, irregularidades o pequeños bultos si se injerta grasa, reabsorción de parte de la grasa injertada y, cuando se trabaja por el párpado inferior, cambios temporales en la forma del párpado.",
+    ]],
+  ],
+  faq: [
+    ["¿Por qué no me ponen relleno y ya?", "Porque cuando la mejilla ha descendido, el relleno suma peso donde no hay soporte. El resultado puede verse inflado. Reposicionar y usar tu propia grasa da un resultado más natural y duradero."],
+    ["¿La grasa injertada dura?", "La parte de la grasa que sobrevive a los primeros meses se queda. Por eso el volumen se evalúa a los 3 a 6 meses."],
+    ["¿Se hace solo o con el lifting facial?", "Las dos cosas son posibles. Depende de si el descenso está concentrado en las mejillas o compromete también mandíbula y cuello."],
+    ["¿Cuánto cuesta?", "Depende de la técnica y de si se combina con otros procedimientos. El valor se entrega por escrito después de la valoración."],
+  ],
+}
+
+# ============================================================== FRONTORREDUCCIÓN
+SERVICES["frontoreduccion"] = {
+  name: "Frontoreducción",
+  sections: [
+    ["que-es", "Qué es la frontoreducción", [
+      "La frontoreducción, también llamada reducción de frente o descenso de la línea del cabello, es la cirugía que acorta una frente alta. Se retira una franja de piel de la frente en el borde del cabello y se adelanta el cuero cabelludo, de modo que la línea del cabello queda más abajo.",
+      "Una frente muy alta desequilibra las proporciones del rostro y hace que la cara se vea más larga. Bajarla, aunque sea uno o dos centímetros, cambia mucho la armonía.",
+    ]],
+    ["candidatos", "¿Eres candidata o candidato?", [
+      { checks: ["Tu frente es alta por herencia, desde siempre", "Te peinas o usas fleco para disimularla", "Tu cabello es abundante y no tienes una caída progresiva", "Tu cuero cabelludo tiene buena elasticidad, algo que el doctor revisa en la valoración"] },
+      "Si la frente se ha hecho más alta porque se te está cayendo el pelo, la opción no suele ser esta cirugía sino un tratamiento o un injerto capilar. Distinguirlo es parte de la valoración.",
+    ]],
+    ["como-se-hace", "Cómo se hace", [
+      "La incisión se hace siguiendo el borde natural del cabello, de forma irregular, para que el pelo crezca a través de la cicatriz y la disimule. Luego se avanza el cuero cabelludo y se retira la piel sobrante de la frente.",
+      "Cuánto se puede bajar depende de la elasticidad de tu cuero cabelludo. Por lo general, el descenso está entre uno y dos centímetros y medio en una sola cirugía.",
+      "Cuando además las cejas están caídas, se puede combinar con un lifting de tercio superior por la misma incisión.",
+      { pend: "PENDIENTE: confirmar con el doctor cuánto suele bajar la frente en sus pacientes, el tipo de anestesia y si combina con injerto capilar en las entradas." },
+    ]],
+    ["recuperacion", "Recuperación", [
+      { steps: [
+        ["Primeros días", "Inflamación en la frente que puede bajar hacia los ojos. Cabeza elevada al dormir. Control a las 24 horas."],
+        ["Primera y segunda semana", "Retiro de puntos. Puedes lavarte el cabello según las indicaciones."],
+        ["Semanas 2 y 3", "Vuelves a tu vida social. El cabello de alrededor puede peinarse para cubrir la cicatriz."],
+        ["Meses 6 a 12", "La cicatriz madura y el pelo crece a través de ella, lo que la hace aún más discreta."],
+      ] },
+      CONTROLES,
+    ]],
+    ["riesgos", "Riesgos posibles", [
+      RIESGOS_INTRO,
+      "En la frontoreducción, los más conocidos son: cicatriz más visible de lo esperado, adormecimiento temporal del cuero cabelludo, caída temporal del cabello cerca de la incisión y, con poca frecuencia, un descenso menor al planeado.",
+    ]],
+  ],
+  faq: [
+    ["¿Se nota la cicatriz?", "Va en el borde del cabello y, con la técnica adecuada, el pelo crece a través de ella. Con los meses queda muy discreta."],
+    ["¿Cuánto se puede bajar la frente?", "Depende de la elasticidad de tu cuero cabelludo. Por lo general, entre uno y dos centímetros y medio en una sola cirugía. El doctor lo mide en la valoración."],
+    ["¿Sirve si se me está cayendo el pelo?", "Por lo general no. Si la caída es progresiva, la opción suele ser un tratamiento o un injerto capilar. El doctor te dice qué te conviene."],
+    ["¿Cuánto cuesta?", "El valor se entrega por escrito después de la valoración."],
   ],
 }
 

@@ -15,7 +15,13 @@ Lo que falta confirmar con el doctor antes de conectar el dominio definitivo. En
 - [ ] Santo Domingo: clínica y dirección, cada cuánto viaja, exequátur vigente, número dominicano si hay.
 
 ## Procedimientos
-- [ ] Blefaroplastia: abordaje del párpado inferior y tipo de anestesia.
+- [x] El doctor no hace rinoplastia: página quitada (29 dic 2026).
+- [ ] Rejuvenecimiento ocular: qué incluye además de la blefaroplastia (cantopexia, grasa en la ojera), abordaje del párpado inferior y anestesia.
+- [ ] Lifting de cuello: técnica y tipo de anestesia.
+- [ ] Lifting de tercio superior: técnicas que hace (endoscópico, temporal, en la línea del cabello) y anestesia.
+- [ ] Tercio medio: vía del lifting y cómo combina la lipotransferencia.
+- [ ] Frontoreducción: cuánto suele bajar la frente, anestesia y si combina con injerto capilar.
+- [ ] Fotos propias para cada procedimiento (del Instagram con sesión iniciada o enviadas por el doctor).
 - [ ] Contorno corporal y cirugía mamaria: lista exacta de procedimientos.
 - [ ] Tratamientos de piel después del lifting (si los ofrece).
 - [ ] ¿Página propia para "Make Over"?

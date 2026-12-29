@@ -64,8 +64,7 @@ def bar_msg(path)
   return MSG[:lifting] if path.start_with?("lifting-facial")
   return MSG[:intl] if path.start_with?("pacientes-internacionales")
   pr = PROCEDURES.find { |x| path == "procedimientos/#{x[:slug]}/" }
-  return "Hola Dr. Zerpa, me interesa la #{pr[:name].downcase} y me gustaría agendar una valoración." if pr && %w[blefaroplastia rinoplastia].include?(pr[:slug])
-  return "Hola Dr. Zerpa, me interesa la cirugía de #{pr[:name].downcase.sub('cirugía ', '')} y me gustaría agendar una valoración." if pr
+  return pr[:msg] if pr
   MSG[:general]
 end
 
@@ -143,9 +142,12 @@ def sedes_html(rel)
 end
 
 def proc_rows(rel)
-  rows = [["lifting-facial/", "Lifting facial", "Rostro y cuello descansados, sin parecer operado"]] +
-         PROCEDURES.map { |p| ["procedimientos/#{p[:slug]}/", p[:name], p[:lead]] }
-  %(<ul class="rows">#{rows.map { |u, n, d| %(<li class="reveal"><a href="#{rel}#{u}"><span class="rows__name">#{n}</span><span class="rows__desc">#{h(d)}</span>#{ARROW}</a></li>) }.join}</ul>)
+  row = ->(u, n, d) { %(<li class="reveal"><a href="#{rel}#{u}"><span class="rows__name">#{n}</span><span class="rows__desc">#{h(d)}</span>#{ARROW}</a></li>) }
+  rostro = [["lifting-facial/", "Lifting facial", "Rostro y cuello descansados, sin parecer operado"]] +
+           PROCEDURES.select { |p| p[:grupo] == :rostro }.map { |p| ["procedimientos/#{p[:slug]}/", p[:name], p[:lead]] }
+  cuerpo = PROCEDURES.select { |p| p[:grupo] == :cuerpo }.map { |p| ["procedimientos/#{p[:slug]}/", p[:name], p[:lead]] }
+  %(<h3 class="rows__group">Rostro</h3><ul class="rows">#{rostro.map { |r| row.(*r) }.join}</ul>) +
+    %(<h3 class="rows__group">Cuerpo</h3><ul class="rows">#{cuerpo.map { |r| row.(*r) }.join}</ul>)
 end
 
 def cta_band(title = "Agenda tu valoración con el Dr. Zerpa", text = "Escríbenos por WhatsApp, cuéntanos qué te gustaría mejorar y en qué ciudad prefieres operarte. Te respondemos en menos de 24 horas.")
@@ -261,8 +263,10 @@ def layout(path, title, desc, body, opts = {})
   nav = NAV.map { |href, label|
     cur = path.start_with?(href) ? ' aria-current="page"' : ""
     if href == "procedimientos/"
-      items = [["lifting-facial/", "Lifting facial", "Especialidad del doctor"]] + PROCEDURES.map { |x| ["procedimientos/#{x[:slug]}/", x[:name], x[:menu]] }
-      sub = items.map { |u, n, d| %(<a href="#{rel}#{u}"#{path == u ? ' aria-current="page"' : ""}><strong>#{n}</strong><span>#{h(d)}</span></a>) }.join
+      link = ->(u, n, d) { %(<a href="#{rel}#{u}"#{path == u ? ' aria-current="page"' : ""}><strong>#{n}</strong><span>#{h(d)}</span></a>) }
+      rostro = [["lifting-facial/", "Lifting facial", "Especialidad del doctor"]] + PROCEDURES.select { |x| x[:grupo] == :rostro }.map { |x| ["procedimientos/#{x[:slug]}/", x[:name], x[:menu]] }
+      cuerpo = PROCEDURES.select { |x| x[:grupo] == :cuerpo }.map { |x| ["procedimientos/#{x[:slug]}/", x[:name], x[:menu]] }
+      sub = %(<div class="nav__col"><p class="nav__colname">Rostro</p>#{rostro.map { |r| link.(*r) }.join}</div><div class="nav__col"><p class="nav__colname">Cuerpo</p>#{cuerpo.map { |r| link.(*r) }.join}</div>)
       %(<div class="nav__group"><a class="nav__top" href="#{rel}#{href}"#{cur}>#{label}</a><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sub-proc" aria-label="Ver procedimientos">#{chev}</button><div class="nav__sub" id="sub-proc">#{sub}</div></div>)
     else
       %(<a href="#{rel}#{href}"#{cur}>#{label}</a>)
@@ -458,7 +462,7 @@ PAGES[""] = {
           <h2>Su especialidad: el rostro</h2>
           <p>Con los años, las mejillas bajan, la línea de la mandíbula se borra, el cuello pierde definición y la mirada se ve cansada. Las cremas y los rellenos ayudan hasta cierto punto; cuando la flacidez es real, el lifting facial reposiciona los tejidos y retira la piel que sobra.</p>
           <p>Si hace falta, el doctor lo combina con cirugía de párpados o con tu propia grasa para devolver volumen, en un plan de rostro completo. El criterio es sencillo: que te veas descansada o descansado, como tú hace unos años. Nada tenso, nada de "cara de operado".</p>
-          #{checks(["Lifting facial y de cuello", "Blefaroplastia (párpados)", "Lipotransferencia facial: volumen con tu propia grasa"])}
+          #{checks(["Lifting facial y lifting de cuello", "Tercio superior: frente, cejas y frontoreducción", "Tercio medio y rejuvenecimiento ocular: mejillas, ojeras y párpados", "Lipotransferencia facial: volumen con tu propia grasa"])}
           <div class="btn-row">
             #{wa_btn("Quiero un plan de rostro completo", "btn btn--dark", MSG[:rostro], "inicio-rostro")}
             <a class="link" href="#{rel}lifting-facial/">Todo sobre el lifting facial #{ARROW}</a>
@@ -502,7 +506,7 @@ PAGES[""] = {
       <div class="wrap">
         <div class="head">
           <h2>Procedimientos</h2>
-          <p>El rostro es su especialidad. También realiza cirugía de nariz, mamaria y corporal, sola o combinada en un plan de transformación completa (make over).</p>
+          <p>El rostro es su especialidad, por zonas o completo. También realiza cirugía mamaria, contorno corporal y ginecomastia, sola o combinada en un plan de transformación completa (make over).</p>
         </div>
         #{proc_rows(rel)}
       </div>
@@ -723,9 +727,9 @@ PAGES["cirugia-plastica-santo-domingo/"] = sede_page(
 # ================================================================ PROCEDIMIENTOS
 PAGES["procedimientos/"] = {
   title: "Procedimientos de cirugía plástica | Dr. Pedro Zerpa",
-  desc: "Lifting facial, blefaroplastia, rinoplastia, cirugía mamaria, contorno corporal y ginecomastia con el Dr. Pedro Zerpa en Bogotá y Santo Domingo.",
+  desc: "Lifting facial y de cuello, frente y cejas, frontoreducción, párpados, tercio medio, cirugía mamaria y contorno corporal con el Dr. Pedro Zerpa.",
   body: lambda { |rel| <<~HTML },
-    #{page_head(rel, "Procedimientos de cirugía plástica", "El rostro es la especialidad del doctor: lifting facial, párpados y lipotransferencia facial. Estos son todos los procedimientos que puedes hacer con él en Bogotá y en Santo Domingo.", [[nil, "Procedimientos"]])}
+    #{page_head(rel, "Procedimientos de cirugía plástica", "El rostro es la especialidad del doctor, por zonas o completo: lifting facial y de cuello, frente y cejas, párpados, mejillas y frontoreducción. Estos son todos los procedimientos que puedes hacer con él en Bogotá y en Santo Domingo.", [[nil, "Procedimientos"]])}
     <section class="section">
       <div class="wrap">
         #{proc_rows(rel)}
@@ -812,7 +816,7 @@ PAGES["dr-pedro-zerpa/"] = {
         </figure>
         <div class="split__text">
           <h2>No se trata de cambiarte. Se trata de recuperar tu esencia.</h2>
-          <p>El Dr. Pedro Zerpa es cirujano plástico, miembro de la Sociedad Venezolana de Cirugía Plástica, con más de 20 años de experiencia.#{formacion_ny} dedica su práctica sobre todo al rejuvenecimiento del rostro: lifting facial y de cuello, párpados y lipotransferencia facial. También realiza rinoplastia, cirugía mamaria, contorno corporal y ginecomastia.</p>
+          <p>El Dr. Pedro Zerpa es cirujano plástico, miembro de la Sociedad Venezolana de Cirugía Plástica, con más de 20 años de experiencia.#{formacion_ny} dedica su práctica sobre todo al rejuvenecimiento del rostro: lifting facial y de cuello, lifting de tercio superior, frontoreducción, rejuvenecimiento ocular y de tercio medio, y lipotransferencia facial. También realiza cirugía mamaria, contorno corporal y ginecomastia.</p>
           #{pend("PENDIENTE: confirmar con el doctor cómo nombrar su formación con el Dr. Andrew Jacono (fellowship, curso, estancia) y en qué año. El dato sale de su perfil de Doctoralia; mientras FORMACION_NY_OK sea false, la versión pública no lo muestra.")}
           <p>Más de 2.000 pacientes han pasado por su consulta, y cerca de 370 mil personas siguen su trabajo en Instagram, donde lo conocen como "El Cirujano De America". Opera en Bogotá, Colombia, y en Santo Domingo, República Dominicana. Atiende en español y en inglés.</p>
           #{wa_btn("Agendar valoración", "btn btn--dark", MSG[:general], "doctor")}
@@ -993,9 +997,12 @@ File.write(File.join(OUT, "404.html"), layout("", "Página no encontrada | Dr. P
 
 # Direcciones de la web anterior (drpedrozerpa.com) que Google ya conoce: llevan a la página nueva.
 # En el hosting definitivo conviene además una redirección 301 de servidor.
-{ "politica-de-privacidad/" => "politica-de-datos/", "terminos-y-condiciones/" => "politica-de-datos/" }.each do |from, to|
+# También las páginas que se renombraron o quitaron.
+{ "politica-de-privacidad/" => "politica-de-datos/", "terminos-y-condiciones/" => "politica-de-datos/",
+  "procedimientos/blefaroplastia/" => "procedimientos/rejuvenecimiento-ocular/", "procedimientos/rinoplastia/" => "procedimientos/" }.each do |from, to|
+  up = "../" * from.count("/")
   FileUtils.mkdir_p(File.join(OUT, from))
-  File.write(File.join(OUT, from, "index.html"), %(<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Política de tratamiento de datos | Dr. Pedro Zerpa</title><link rel="canonical" href="#{SITE}/#{to}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=../#{to}"></head><body><p><a href="../#{to}">Ir a la política de tratamiento de datos</a></p></body></html>\n))
+  File.write(File.join(OUT, from, "index.html"), %(<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Dr. Pedro Zerpa</title><link rel="canonical" href="#{SITE}/#{to}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=#{up}#{to}"></head><body><p><a href="#{up}#{to}">Continuar</a></p></body></html>\n))
 end
 
 # robots y sitemap
